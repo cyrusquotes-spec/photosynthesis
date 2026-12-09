@@ -15,7 +15,7 @@
       --bg-top: #07131a;
       --bg-mid: #0e242c;
       --bg-bot: #09171d;
-      --card-bg: rgba(16, 37, 45, 0.88);
+      --card-bg: rgba(16, 37, 45, 0.9);
       --card-border: rgba(126, 224, 167, 0.24);
       --text-main: #f1f8f4;
       --text-muted: #b7d2c4;
@@ -35,7 +35,7 @@
       line-height: 1.72;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 64px;
+      padding-bottom: 72px;
     }
 
     /* Animated Sky & Nature Layer */
@@ -69,15 +69,15 @@
       width: 12px;
       height: 7px;
       border-radius: 100% 0 100% 0;
-      background: rgba(94, 230, 156, 0.46);
+      background: rgba(94, 230, 156, 0.45);
       animation: fallLeaf linear infinite;
     }
 
-    .leaf-particle:nth-child(2) { left: 10%; animation-duration: 11s; animation-delay: 0s; background: rgba(106, 213, 255, 0.36); }
+    .leaf-particle:nth-child(2) { left: 10%; animation-duration: 11s; animation-delay: 0s; background: rgba(106, 213, 255, 0.35); }
     .leaf-particle:nth-child(3) { left: 26%; animation-duration: 14s; animation-delay: 2.5s; }
-    .leaf-particle:nth-child(4) { left: 44%; animation-duration: 12s; animation-delay: 4s; background: rgba(255, 209, 102, 0.36); }
+    .leaf-particle:nth-child(4) { left: 44%; animation-duration: 12s; animation-delay: 4s; background: rgba(255, 209, 102, 0.35); }
     .leaf-particle:nth-child(5) { left: 63%; animation-duration: 15s; animation-delay: 1.5s; }
-    .leaf-particle:nth-child(6) { left: 79%; animation-duration: 13s; animation-delay: 5s; background: rgba(106, 213, 255, 0.36); }
+    .leaf-particle:nth-child(6) { left: 79%; animation-duration: 13s; animation-delay: 5s; background: rgba(106, 213, 255, 0.35); }
     .leaf-particle:nth-child(7) { left: 91%; animation-duration: 16s; animation-delay: 3s; }
 
     @keyframes fallLeaf {
@@ -90,11 +90,11 @@
 
     .bird {
       position: absolute;
-      top: 14%;
+      top: 13%;
       left: -40px;
       width: 22px;
       height: 12px;
-      opacity: 0.75;
+      opacity: 0.72;
       animation: flyBird 18s linear infinite;
     }
 
@@ -122,7 +122,7 @@
     }
 
     .bird.bird-2 {
-      top: 21%;
+      top: 20%;
       animation-delay: 6s;
       animation-duration: 21s;
       transform: scale(0.82);
@@ -143,52 +143,117 @@
       to { transform: rotate(-24deg); }
     }
 
+    /* Larger Butterflies */
     .butterfly {
       position: absolute;
-      bottom: 18%;
-      right: -30px;
-      width: 16px;
-      height: 16px;
-      animation: flutterAcross 17s ease-in-out infinite;
+      width: 46px;
+      height: 36px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+      opacity: 0.94;
     }
 
-    .butterfly span {
+    .butterfly .body-line {
       position: absolute;
-      top: 0;
-      width: 8px;
-      height: 12px;
-      border-radius: 60% 40% 60% 40%;
-      background: rgba(255, 209, 102, 0.78);
+      left: 50%;
+      top: 4px;
+      width: 3px;
+      height: 26px;
+      border-radius: 999px;
+      background: #1b282e;
+      transform: translateX(-50%);
+      z-index: 3;
     }
 
-    .butterfly span:first-child {
-      left: 0;
+    .butterfly .wing {
+      position: absolute;
+      top: 2px;
+      width: 22px;
+      height: 30px;
+      border-radius: 75% 25% 65% 35%;
+    }
+
+    .butterfly .wing.left {
+      left: 1px;
       transform-origin: right center;
-      animation: flapL 0.25s infinite alternate;
+      animation: flapLeftLarge 0.24s ease-in-out infinite alternate;
     }
 
-    .butterfly span:last-child {
-      right: 0;
+    .butterfly .wing.right {
+      right: 1px;
       transform-origin: left center;
-      animation: flapR 0.25s infinite alternate;
+      transform: scaleX(-1);
+      animation: flapRightLarge 0.24s ease-in-out infinite alternate;
     }
 
-    @keyframes flutterAcross {
-      0% { right: -30px; transform: translateY(0); opacity: 0; }
-      15% { opacity: 0.92; }
-      50% { right: 52vw; transform: translateY(-28px); }
-      85% { opacity: 0.92; }
-      100% { right: 108vw; transform: translateY(12px); opacity: 0; }
+    .butterfly.bf-1 {
+      bottom: 22%;
+      right: -60px;
+      animation: flutterPath1 16s ease-in-out infinite;
     }
 
-    @keyframes flapL {
+    .butterfly.bf-1 .wing {
+      background: radial-gradient(circle at 30% 30%, #ffe07d 0%, #ff9f43 65%, #e66724 100%);
+      border: 1.5px solid rgba(255, 245, 195, 0.65);
+    }
+
+    .butterfly.bf-2 {
+      top: 34%;
+      left: -60px;
+      transform: scale(1.12);
+      animation: flutterPath2 20s ease-in-out infinite 2s;
+    }
+
+    .butterfly.bf-2 .wing {
+      background: radial-gradient(circle at 30% 30%, #9be7ff 0%, #5ee69c 70%, #249e6b 100%);
+      border: 1.5px solid rgba(220, 255, 240, 0.65);
+    }
+
+    .butterfly.bf-3 {
+      bottom: 12%;
+      left: -60px;
+      transform: scale(0.92);
+      animation: flutterPath3 18s ease-in-out infinite 5s;
+    }
+
+    .butterfly.bf-3 .wing {
+      background: radial-gradient(circle at 30% 30%, #ffd2f0 0%, #ff85c0 70%, #c44589 100%);
+      border: 1.5px solid rgba(255, 230, 245, 0.65);
+    }
+
+    @keyframes flutterPath1 {
+      0% { right: -60px; transform: translateY(0) scale(1); opacity: 0; }
+      12% { opacity: 0.95; }
+      35% { right: 32vw; transform: translateY(-38px) scale(1.06); }
+      68% { right: 68vw; transform: translateY(22px) scale(0.98); }
+      88% { opacity: 0.95; }
+      100% { right: 112vw; transform: translateY(-18px) scale(1); opacity: 0; }
+    }
+
+    @keyframes flutterPath2 {
+      0% { left: -60px; transform: translateY(0) scale(1.08); opacity: 0; }
+      12% { opacity: 0.92; }
+      40% { left: 38vw; transform: translateY(34px) scale(1.15); }
+      75% { left: 76vw; transform: translateY(-28px) scale(1.05); }
+      88% { opacity: 0.92; }
+      100% { left: 112vw; transform: translateY(10px) scale(1.08); opacity: 0; }
+    }
+
+    @keyframes flutterPath3 {
+      0% { left: -60px; transform: translateY(0) scale(0.92); opacity: 0; }
+      15% { opacity: 0.9; }
+      50% { left: 48vw; transform: translateY(-42px) scale(1); }
+      85% { opacity: 0.9; }
+      100% { left: 112vw; transform: translateY(-10px) scale(0.92); opacity: 0; }
+    }
+
+    @keyframes flapLeftLarge {
       from { transform: rotateY(0deg); }
-      to { transform: rotateY(65deg); }
+      to { transform: rotateY(68deg); }
     }
 
-    @keyframes flapR {
-      from { transform: rotateY(0deg); }
-      to { transform: rotateY(-65deg); }
+    @keyframes flapRightLarge {
+      from { transform: scaleX(-1) rotateY(0deg); }
+      to { transform: scaleX(-1) rotateY(68deg); }
     }
 
     /* Navigation */
@@ -294,16 +359,22 @@
     }
 
     .home-hero {
-      background: linear-gradient(135deg, rgba(22, 56, 66, 0.92), rgba(12, 30, 38, 0.95));
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(22, 56, 66, 0.94), rgba(12, 30, 38, 0.96));
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 26px 18px;
-      margin-bottom: 16px;
+      padding: 28px 20px;
+      margin-bottom: 20px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      scroll-margin-top: 72px;
     }
 
     .badge {
       display: inline-block;
+      width: fit-content;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--gold);
@@ -311,33 +382,33 @@
       border: 1px solid rgba(255, 209, 102, 0.34);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.5rem, 4.8vw, 2.2rem);
+      font-size: clamp(1.55rem, 4.8vw, 2.25rem);
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .home-hero p {
       color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-bottom: 16px;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
     }
 
     .home-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
     .btn-notes,
     .btn-papers {
       text-decoration: none;
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.94rem;
+      padding: 12px 18px;
+      font-size: 0.95rem;
       font-weight: 700;
       display: inline-block;
     }
@@ -538,7 +609,7 @@
   </style>
 </head>
 <body id="top">
-  <!-- Animated Sky, Birds, Butterflies & Leaves -->
+  <!-- Animated Sky, Birds, Large Butterflies & Leaves -->
   <div class="sky-scene" aria-hidden="true">
     <div class="sun-glow"></div>
     <div class="leaf-particle"></div>
@@ -549,7 +620,22 @@
     <div class="leaf-particle"></div>
     <div class="bird"></div>
     <div class="bird bird-2"></div>
-    <div class="butterfly"><span></span><span></span></div>
+
+    <div class="butterfly bf-1">
+      <div class="wing left"></div>
+      <div class="body-line"></div>
+      <div class="wing right"></div>
+    </div>
+    <div class="butterfly bf-2">
+      <div class="wing left"></div>
+      <div class="body-line"></div>
+      <div class="wing right"></div>
+    </div>
+    <div class="butterfly bf-3">
+      <div class="wing left"></div>
+      <div class="body-line"></div>
+      <div class="wing right"></div>
+    </div>
   </div>
 
   <!-- Navigation -->
@@ -569,7 +655,7 @@
   </header>
 
   <main class="container">
-    <!-- HOME SECTION -->
+    <!-- 1. FIRST SCREEN: HERO CARD -->
     <section class="home-hero" id="home">
       <span class="badge">11 ශ්‍රේණිය ජීව විද්‍යාව • 02 වන පරිච්ඡේදය</span>
       <h1>ප්‍රභාසංශ්ලේෂණය (Photosynthesis)</h1>
@@ -583,7 +669,7 @@
       </div>
     </section>
 
-    <!-- පාඩම් සටහන -->
+    <!-- 2. පාඩම් සටහන -->
     <section class="card" id="notes">
       <h2>📘 පාඩම් සටහන</h2>
 
@@ -656,121 +742,4 @@
           සුක්‍රෝස් පිෂ්ටය බවට පරිවර්තනය කර සංචිත කෙරේ (නිදසුන්: ඵල, අල, මුල්, පත්‍ර).
         </li>
         <li>
-          <strong>ඔක්සිජන් (O₂):</strong> අතුරු ඵලයක් ලෙස නිපදවෙන අතර පුටිකා හරහා විසරණයෙන් වායුගෝලයට ගමන් කරයි.
-        </li>
-      </ul>
-
-      <div class="eq-box">
-        <strong>වචන සමීකරණය:</strong><br />
-        කාබන් ඩයොක්සයිඩ් + ජලය → (හිරු එළිය / හරිතප්‍රද) → ග්ලූකෝස් + ඔක්සිජන්
-        <span class="eq-highlight">
-          තුලිත රසායනික සමීකරණය:
-          6CO₂(g) + 6H₂O(l) → (හිරු එළිය, හරිතප්‍රද) → C₆H₁₂O₆(s) + 6O₂(g)
-        </span>
-      </div>
-
-      <div class="extra-note">
-        <strong>අමතර දැනුමට:</strong> ප්‍රභාසංශ්ලේෂණයේ දී හරිත ශාක විසින් හිරු එළියේ ඇති
-        <strong>රතු හා නිල්</strong> වර්ණ අවශෝෂණය කර ගනියි.
-      </div>
-    </section>
-
-    <!-- ක්‍රියාකාරකම් සහ පරීක්ෂණ -->
-    <section class="card" id="experiments">
-      <h2>🔬 ක්‍රියාකාරකම් සහ පරීක්ෂණ</h2>
-      <div class="grid-2">
-        <div class="sub-card">
-          <h3>ක්‍රියාකාරකම 2.1: හරිතලව චලනය</h3>
-          <p>
-            හයිඩ්‍රිල්ලා හෝ වැලිස්නේරියා ශාක පත්‍ර කොටසක් ජල බින්දුවක් සමඟ අණ්වීක්ෂයෙන් නිරීක්ෂණය කළ විට,
-            ක්ලෝරොෆිල් අඩංගු හරිතලව සූර්යාලෝකය ලැබෙන දිශාවට චලනය වන ආකාරය පෙනේ.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <h3>ක්‍රියාකාරකම 2.2: පිෂ්ට පරීක්ෂාව</h3>
-          <p>
-            පත්‍රය ජලයේ තම්බා, මද්‍යසාර අඩංගු කැකෑරුම් නළයක දමා <strong>ජල තාපකයක</strong> බහා තම්බයි
-            (මද්‍යසාර ගිනි ගන්නාසුලු නිසා). හරිතප්‍රද මද්‍යසාරයේ දිය වී පත්‍රය සුදු වේ. ජලයෙන් සෝදා
-            <strong>අයඩීන්</strong> දැමූ විට <strong>නිල් හෝ තද දම්</strong> පැහැ වුවහොත් පිෂ්ටය ඇත.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <h3>ක්‍රියාකාරකම 2.3: හිරු එළිය අවශ්‍යතාව</h3>
-          <p>
-            පැය 48ක් අඳුරේ තැබූ ශාකයක (පිෂ්ටය ඉවත් කිරීමට) A පත්‍රය කළු පොලිතීනයෙන් ද B පත්‍රය අවර්ණ
-            පොලිතීනයෙන් ද ආවරණය කර පැය 3–5ක් හිරු එළියේ තබා පිෂ්ට පරීක්ෂාව කරයි. කළු පොලිතීන් කොටසේ
-            වර්ණ විපර්යාසයක් නැත; හිරු එළිය ලැබුණු කොටස් නිල්/තද දම් වේ.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <h3>ක්‍රියාකාරකම 2.4: CO₂ අවශ්‍යතාව</h3>
-          <p>
-            D පත්‍රය <strong>KOH ද්‍රාවණය</strong> ඇති බෑගයකත්, C පත්‍රය <strong>ජලය</strong> ඇති බෑගයකත්
-            වායුරෝධකව ගැට ගසා පැය 3–5ක් හිරු එළියේ තබයි. KOH මගින් CO₂ අවශෝෂණය කරන බැවින් D පත්‍රයට
-            වර්ණ විපර්යාසයක් නැත; C පත්‍රය නිල්/තද දම් පැහැ වේ.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <h3>ක්‍රියාකාරකම 2.5: හරිතප්‍රද අවශ්‍යතාව</h3>
-          <p>
-            විචිත්‍ර පත්‍ර සහිත (සුදු වද / ක්‍රෝටන්) පත්‍රයක පිෂ්ට පරීක්ෂාව කළ විට කොළ කොටස් නිල්/තද දම් වන
-            අතර සුදු/විචිත්‍ර කොටස්වල වර්ණ විපර්යාසයක් නැත. <em>(ජලය අවශ්‍ය බව පෙන්වීමට ශාකය මිය යන බැවින්
-            විද්‍යාගාර පරීක්ෂණයක් කළ නොහැක; ඒ සඳහා ¹
-                  <!-- පසුගිය O/L ප්‍රශ්න (2010–2024) -->
-    <section class="card" id="papers" style="margin-top: 16px;">
-      <h2>📝 පසුගිය O/L ප්‍රශ්න (2010–2024 විභාග රටාව)</h2>
-      <p>
-        2010–2024 අ.පො.ස. (සා.පෙළ) විද්‍යා ප්‍රශ්න පත්‍ර රටාව අනුව සකසූ ප්‍රභාසංශ්ලේෂණය ප්‍රශ්න පහත දැක්වේ.
-        පිළිතුරු බැලීමට <strong>"පිළිතුර බලන්න"</strong> මත tap කරන්න:
-      </p>
-
-      <div class="q-item">
-        <span class="q-tag">2010–2024 O/L රටාව • 01</span>
-        <p><strong>01.</strong> ප්‍රභාසංශ්ලේෂණයේ දී සෑදෙන ප්‍රධාන ඵලය, පරිවහනය වන ආකාරය සහ එය ගමන් කරන පටකය පිළිවෙළින් කුමක් ද?</p>
-        <details>
-          <summary>පිළිතුර බලන්න</summary>
-          <p class="ans-text">ප්‍රධාන ඵලය: <strong>ග්ලූකෝස්</strong> (තාවකාලිකව පිෂ්ටය ලෙස පත්‍රයේ සංචිත වේ) • පරිවහනය වන ආකාරය: <strong>සුක්‍රෝස්</strong> • පටකය: <strong>ප්ලෝයම පටකය</strong>.</p>
-        </details>
-      </div>
-
-      <div class="q-item">
-        <span class="q-tag">2010–2024 O/L රටාව • 02</span>
-        <p><strong>02.</strong> පිෂ්ට පරීක්ෂාවේ දී ශාක පත්‍රය මද්‍යසාර අඩංගු නළයක දමා සෘජුවම බන්සන් දාහකයෙන් රත් නොකර ජල තාපකයක රත් කරන්නේ ඇයි? හරිතප්‍රද ඉවත් වූ පසු අයඩීන් දැමූ විට පිෂ්ටය ඇත්නම් පෙනෙන වර්ණය කුමක් ද?</p>
-        <details>
-          <summary>පිළිතුර බලන්න</summary>
-          <p class="ans-text">මද්‍යසාර <strong>ගිනි ගන්නාසුලු</strong> නිසා ආරක්ෂාව සඳහා ජල තාපකයක් භාවිත කරයි. පිෂ්ටය ඇත්නම් <strong>නිල් හෝ තද දම්</strong> පැහැයක් දක්නට ලැබේ.</p>
-        </details>
-      </div>
-
-      <div class="q-item">
-        <span class="q-tag">2010–2024 O/L රටාව • 03</span>
-        <p><strong>03.</strong> CO₂ අවශ්‍යතාව පෙන්වන පරීක්ෂණයේ දී පොලිතින් බෑගයක් තුළ <strong>KOH ද්‍රාවණයක්</strong> තබන්නේ ඇයි? පාලක පරීක්ෂණයේ දී KOH වෙනුවට යොදන්නේ කුමක් ද?</p>
-        <details>
-          <summary>පිළිතුර බලන්න</summary>
-          <p class="ans-text">KOH මගින් බෑගය තුළ ඇති <strong>CO₂ වායුව අවශෝෂණය</strong> කරයි. පාලක ඇටවුමේ KOH වෙනුවට <strong>ජලය</strong> යොදයි.</p>
-        </details>
-      </div>
-
-      <div class="q-item">
-        <span class="q-tag">2010–2024 O/L රටාව • 04</span>
-        <p><strong>04.</strong> විචිත්‍ර පත්‍රයක පිෂ්ට පරීක්ෂාව කළ විට සුදු කොටස්වල වර්ණ විපර්යාසයක් නොපෙන්වන්නේ ඇයි? ප්‍රභාසංශ්ලේෂණයට ජලය අවශ්‍ය බව පෙන්වීමට සාමාන්‍ය විද්‍යාගාර පරීක්ෂණයක් කළ නොහැක්කේ ඇයි?</p>
-        <details>
-          <summary>පිළිතුර බලන්න</summary>
-          <p class="ans-text">සුදු කොටස්වල <strong>හරිතප්‍රද</strong> නොමැති බැවින් ප්‍රභාසංශ්ලේෂණය සිදු නොවේ. ජලය ලබා නොදුන් විට <strong>ශාකය මිය යන</strong> බැවින් සාමාන්‍ය පරීක්ෂණයක් කළ නොහැක (¹⁸O සමස්ථානික ජලය භාවිත කරයි).</p>
-        </details>
-      </div>
-
-      <div class="q-item">
-        <span class="q-tag">2010–2024 O/L රටාව • 05</span>
-        <p><strong>05.</strong> ජලරුහ ශාක (හයිඩ්‍රිල්ලා/වැලිස්නේරියා) යොදාගෙන කැකෑරුම් නළයේ එකතු වන වායුව ඔක්සිජන් බව තහවුරු කරන්නේ කෙසේ ද?</p>
-        <details>
-          <summary>පිළිතුර බලන්න</summary>
-          <p class="ans-text">එකතු වූ වායුවට <strong>පුළිඟු කීරක්</strong> ඇතුළු කළ විට එය <strong>දීප්තිමත්ව දැල්වෙන</strong> බැවින් එය ඔක්සිජන් බව තහවුරු වේ.</p>
-        </details>
-      </div>
-    </section>
-              
+          <strong>ඔක්සිජන් (O₂):</strong> අතුරු 
