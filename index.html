@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ප්‍රභාසංශ්ලේෂණය | 11 ශ්‍රේණිය විද්‍යාව</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f8f4;
+      --surface: #ffffff;
+      --surface-alt: #eaf3ea;
+      --ink: #132617;
+      --muted: #47624c;
+      --primary: #1b6b38;
+      --primary-dark: #114725;
+      --accent: #d97706;
+      --border: #cfe0d1;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --shadow: 0 10px 28px rgba(17, 71, 37, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #114725 0%, #1f7a3f 60%, #2d9a50 100%);
+      color: #fff;
+      padding: 56px 20px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      opacity: 0.95;
+      font-size: 1.02rem;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+      display: grid;
+      gap: 44px;
+    }
+
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    button.btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    button.btn-outline {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    button.btn-outline.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .eq-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .chip.active, .chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .info-box {
+      background: #f9fcf9;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      align-items: center;
+    }
+
+    .leaf-part {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .leaf-part:hover {
+      opacity: 0.82;
+    }
+
+    .exp-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .exp-panel {
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .exp-panel h3 {
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .exp-panel ul {
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #fcfefd;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <div class="brand">🌿 ප්‍රභාසංශ්ලේෂණය (Grade 11)</div>
+      <nav>
+        <a href="#intro">හැඳින්වීම</a>
+        <a href="#leaf">ශාක පත්‍රය</a>
+        <a href="#experiments">පරීක්ෂණ</a>
+        <a href="#quiz">ප්‍රශ්නාවලිය</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge">11 ශ්‍රේණිය විද්‍යාව • O/L සූදානම</div>
+      <h1>ප්‍රභාසංශ්ලේෂණය (Photosynthesis)</h1>
+      <p>හරිත ශාක මඟින් සූර්යාලෝක ශක්තිය උරාගෙන කාබන් ඩයොක්සයිඩ් සහ ජලය යොදාගෙන ග්ලූකෝස් නිපදවා ඔක්සිජන් පිට කරන ජීව ක්‍රියාවලිය.</p>
+    </div>
+  </section>
+
+  <main>
+    <section id="intro" class="card-section">
+      <div class="section-head">
+        <h2>1. හැඳින්වීම සහ සමීකරණය</h2>
+        <p>වචන සමීකරණය සහ රසායනික සමීකරණය අතර මාරු වී සෑම සංරචකයක්ම ක්ලික් කර විස්තර බලන්න.</p>
+      </div>
+
+      <div class="toggle-row">
+        <button id="btnWordEq" class="btn btn-outline active" onclick="setEquation('word')">වචන සමීකරණය</button>
+        <button id="btnChemEq" class="btn btn-outline" onclick="setEquation('chem')">රසායනික සමීකරණය</button>
+      </div>
+
+      <div id="eqDisplay" class="eq-box">
+        කාබන් ඩයොක්සයිඩ් + ජලය &rarr; (සූර්යාලෝකය / හරිතප්‍රද) &rarr; ග්ලූකෝස් + ඔක්සිජන්
+      </div>
+
+      <div class="chips" id="compChips"></div>
+      <div id="compDetail" class="info-box">
+        ඉහත සංරචකයක් මත ක්ලික් කර එහි කාර්යය බලන්න.
+      </div>
+    </section>
+
+    <section id="leaf" class="card-section">
+      <div class="section-head">
+        <h2>2. අන්තර්ක්‍රියාකාරී ශාක පත්‍රය</h2>
+        <p>පත්‍රයේ කොටස් මත ක්ලික් කර ප්‍රභාසංශ්ලේෂණයට අදාළ ක්‍රියාවලි හඳුනා ගන්න.</p>
+      </div>
+
+      <div class="diagram-grid">
+        <svg viewBox="0 0 420 260" width="100%" role="img" aria-label="ශාක පත්‍ර රූප සටහන">
+          <rect x="0" y="0" width="420" height="260" rx="14" fill="#f1f8f2" />
+          <circle cx="360" cy="52" r="24" fill="#f59e0b" />
+          <text x="360" y="92" text-anchor="middle" font-size="12" fill="#92400e" font-weight="700">සූර්යාලෝකය</text>
+
+          <g class="leaf-part" onclick="showLeafInfo('blade')">
+            <path d="M85,155 C110,75 265,65 335,135 C270,210 120,210 85,155 Z" fill="#2e8b4c" stroke="#14532d" stroke-width="2.5" />
+            <line x1="85" y1="155" x2="320" y2="138" stroke="#bbf7d0" stroke-width="3" />
+          </g>
+
+          <g class="leaf-part" onclick="showLeafInfo('chlorophyll')">
+            <circle cx="195" cy="122" r="10" fill="#86efac" stroke="#14532d" stroke-width="1.5" />
+            <circle cx="225" cy="150" r="10" fill="#86efac" stroke="#14532d" stroke-width="1.5" />
+            <text x="210" y="102" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="700">හරිතප්‍රද</text>
+          </g>
+
+          <g class="leaf-part" onclick="showLeafInfo('stomata')">
+            <ellipse cx="165" cy="175" rx="14" ry="7" fill="#fef08a" stroke="#854d0e" stroke-width="1.5" />
+            <text x="165" y="198" text-anchor="middle" font-size="11" fill="#132617" font-weight="700">පූටිකා (CO₂ / O₂)</text>
+          </g>
+
+          <g class="leaf-part" onclick="showLeafInfo('veins')">
+            <path d="M50,158 L135,152" stroke="#0284c7" stroke-width="4" />
+            <text x="65" y="140" text-anchor="middle" font-size="11" fill="#0369a1" font-weight="700">ශෛලම (ජලය)</text>
+          </g>
+        </svg>
+
+        <div id="leafDetail" class="info-box">
+          <strong>පත්‍ර තලය (Lamina):</strong> පුළුල් පෘෂ්ඨයක් ඇති බැවින් උපරිම සූර්යාලෝකය සහ CO₂ ලබා ගැනීමට උපකාරී වේ.
+        </div>
+      </div>
+    </section>
+
+    <section id="experiments" class="card-section">
+      <div class="section-head">
+        <h2>3. විද්‍යාගාර පරීක්ෂණ</h2>
+        <p>11 ශ්‍රේණිය විෂය නිර්දේශයේ ප්‍රධාන පරීක්ෂණ තෝරා නිරීක්ෂණ සහ නිගමන බලන්න.</p>
+      </div>
+
+      <div class="exp-tabs" id="expTabs"></div>
+      <div id="expPanel" class="exp-panel"></div>
+    </section>
+
+    <section id="quiz" class="card-section">
+      <div class="section-head">
+        <h2>4. O/L පුහුණු ප්‍රශ්නාවලිය</h2>
+        <p>පිළිතුර තෝරා එහි නිවැරදි බව සහ පැහැදිලි කිරීම පරීක්ෂා කරන්න.</p>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer>
+    11 ශ්‍රේණිය විද්‍යාව • ප්‍රභාසංශ්ලේෂණය අධ්‍යයන සටහන්
+  </footer>
+
+  <script>
+    const components = [
+      { id: 'co2', label: 'කාබන් ඩයොක්සයිඩ් (CO₂)', info: 'වායුගෝලයෙන් පත්‍රවල පූටිකා හරහා ශාක පත්‍ර තුළට ඇතුළු වේ.' },
+      { id: 'water', label: 'ජලය (H₂O)', info: 'මුල් කෙස් මඟින් උරාගෙන ශෛලම වාහිනී ඔස්සේ පත්‍ර කරා පරිවහනය කෙරේ.' },
+      { id: 'light', label: 'සූර්යාලෝකය', info: 'හරිතප්‍රද මඟින් ආලෝක ශක්තිය උරාගෙන රසායනික ශක්තිය බවට පත් කරයි.' },
+      { id: 'chlorophyll', label: 'හරිතප්‍රද (Chlorophyll)', info: 'හරිතලව තුළ පවතින කොළ පැහැති වර්ණකයයි; ආලෝක ශක්තිය ග්‍රහණය කරයි.' },
+      { id: 'glucose', label: 'ග්ලූකෝස් (C₆H₁₂O₆)', info: 'ප්‍රභාසංශ්ලේෂණයේ ප්‍රධාන කාබනික ඵලයයි; පසුව පිෂ්ටය ලෙස ගබඩා විය හැක.' },
+      { id: 'oxygen', label: 'ඔක්සිජන් (O₂)', info: 'අතුරු ඵලයක් ලෙස නිපදවී පූටිකා මඟින් පරිසරයට නිදහස් වේ.' }
+    ];
+
+    const leafInfoMap = {
+      blade: '<strong>පත්‍ර තලය:</strong> පුළුල් හා තුනී ව්‍යුහයක් නිසා ආලෝකය සහ වායු හුවමාරුව පහසු කරයි.',
+      chlorophyll: '<strong>හරිතප්‍රද (Chlorophyll):</strong> හරිතලව තුළ ඇති මෙම වර්ණකය සූර්යාලෝක ශක්තිය උරා ගනී.',
+      stomata: '<strong>පූටිකා (Stomata):</strong> පත්‍ර අපිචර්මයේ ඇති කුඩා සිදුරු වන අතර CO₂ ඇතුළු වීමට සහ O₂ පිටවීමට උපකාරී වේ.',
+      veins: '<strong>ශෛලම (Xylem):</strong> මුල් මඟින් උරාගත් ජලය සහ ඛනිජ ලවණ පත්‍ර වෙත ගෙන යයි.'
+    };
+
+    const experiments = [
+      {
+        title: 'පිෂ්ට පරීක්ෂාව (අයඩින් පරීක්ෂාව)',
+        points: [
+          'හරිත ශාක පත්‍රයක් උණු ජලයේ තබා මෘදු කර එතනෝල් (මධ්‍යසාර) වල උණු ජල දියයක රත් කර හරිතප්‍රද ඉවත් කරයි.',
+          'අයඩින් ද්‍රාවණය එක් කළ විට නිල්-කළු පැහැයක් ඇති වේ නම් එහි පිෂ්ටය ඇති බව තහවුරු වේ.'
+        ]
+      },
+      {
+        title: 'ප්‍රභාසංශ්ලේෂණයට ආලෝකය අවශ්‍ය බව පෙන්වීම',
+        points: [
+          'අඳුරේ තබා පිෂ්ටය ඉවත් කළ (destarched) ශාකයක පත්‍රයක කොටසක් කළු කඩදාසියකින් ආවරණය කර ආලෝකයේ තබයි.',
+          'ආවරණය නොකළ කොටස පමණක් අයඩින් සමඟ නිල්-කළු පැහැයට හැරේ.'
+        ]
+      },
+      {
+        title: 'හයිඩ්‍රිල්ලා (Hydrilla) ඔක්සිජන් පරීක්ෂණය',
+        points: [
+          'ජලය පිරවූ බීකරයක හයිඩ්‍රිල්ලා ශාකයක් උඩුකුරු පුනීලයකින් ආවරණය කර පරීක්ෂණ නළයක් යොදයි.',
+          'සූර්යාලෝකයේ තැබූ විට නළයේ ඉහළ එකතු වන වායුවට දැල්වෙන ගිනිකූරක් ළං කළ විට දැල්ල තවත් දීප්තිමත්ව දැල්වේ (එය ඔක්සිජන් වේ).'
+        ]
+      }
+    ];
+
+    const quizData = [
+      {
+        q: '1. ප්‍රභාසංශ්ලේෂණයේදී නිපදවන ප්‍රධාන කාබනික සංයෝගය කුමක්ද?',
+        options: ['කාබන් ඩයොක්සයිඩ්', 'ග්ලූකෝස්', 'නයිට්‍රජන්', 'යූරියා'],
+        ans: 1,
+        exp: 'ප්‍රභාසංශ්ලේෂණය මඟින් ග්ලූකෝස් නිපදවන අතර එය පසුව පිෂ්ටය ලෙස ගබඩා වේ.'
+      },
+      {
+        q: '2. පත්‍රයක පිෂ්ටය පරීක්ෂා කිරීමේදී එතනෝල් භාවිත කරන්නේ ඇයි?',
+        options: ['පිෂ්ටය දිය කිරීමට', 'හරිතප්‍රද ඉවත් කිරීමට', 'ඔක්සිජන් එකතු කිරීමට', 'පූටිකා විවෘත කිරීමට'],
+        ans: 1,
+        exp: 'හරිතප්‍රද ඉවත් කළ විට අයඩින් ද්‍රාවණයේ වර්ණ විපර්යාසය පැහැදිලිව පෙනේ.'
+      },
+      {
+        q: '3. හයිඩ්‍රිල්ලා පරීක්ෂණයේදී එකතු වන වායුව ඔක්සිජන් බව හඳුනා ගන්නේ කෙසේද?',
+        options: ['හුණු දියර කිරි පාට වීමෙන්', 'දැල්වෙන ගිනිකූරක් දීප්තිමත්ව දැල්වීමෙන්', 'නිල් ලිට්මස් රතු වීමෙන්', 'ගන්ධයකින්'],
+        ans: 1,
+        exp: 'ඔක්සිජන් දහනයට උපකාරී වන බැවින් දැල්වෙන ගිනිකූරක දැල්ල වඩාත් දීප්තිමත් වේ.'
+      }
+    ];
+
+    function setEquation(mode) {
+      const eq = document.getElementById('eqDisplay');
+      const bWord = document.getElementById('btnWordEq');
+      const bChem = document.getElementById('btnChemEq');
+      if (mode === 'word') {
+        eq.textContent = 'කාබන් ඩයොක්සයිඩ් + ජලය → (සූර්යාලෝකය / හරිතප්‍රද) → ග්ලූකෝස් + ඔක්සිජන්';
+        bWord.classList.add('active');
+        bChem.classList.remove('active');
+      } else {
+        eq.textContent = '6CO₂ + 6H₂O → (සූර්යාලෝකය / හරිතප්‍රද) → C₆H₁₂O₆ + 6O₂';
+        bChem.classList.add('active');
+        bWord.classList.remove('active');
+      }
+    }
+
+    function renderChips() {
+      const container = document.getElementById('compChips');
+      components.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (idx === 0 ? ' active' : '');
+        btn.textContent = c.label;
+        btn.onclick = () => {
+          document.querySelectorAll('.chip').forEach(el => el.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('compDetail').innerHTML = `<strong>${c.label}:</strong> ${c.info}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('compDetail').innerHTML = `<strong>${components[0].label}:</strong> ${components[0].info}`;
+    }
+
+    function showLeafInfo(key) {
+      document.getElementById('leafDetail').innerHTML = leafInfoMap[key];
+    }
+
+    function renderExperiments() {
+      const tabs = document.getElementById('expTabs');
+      const panel = document.getElementById('expPanel');
+      experiments.forEach((exp, idx) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-outline' + (idx === 0 ? ' active' : '');
+        b.textContent = `පරීක්ෂණය ${idx + 1}`;
+        b.onclick = () => {
+          document.querySelectorAll('#expTabs .btn').forEach(el => el.classList.remove('active'));
+          b.classList.add('active');
+          drawExp(exp);
+        };
+        tabs.appendChild(b);
+      });
+      drawExp(experiments[0]);
+
+      function drawExp(exp) {
+        panel.innerHTML = `<h3>${exp.title}</h3><ul>${exp.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+      }
+    }
+
+    function renderQuiz() {
+      const wrap = document.getElementById('quizContainer');
+      quizData.forEach((item, qIdx) => {
+        const div = document.createElement('div');
+        div.className = 'quiz-item';
+        const fbId = `fb-${qIdx}`;
+        div.innerHTML = `
+          <div class="quiz-q">${item.q}</div>
+          <div class="options" id="opts-${qIdx}"></div>
+          <div class="feedback" id="${fbId}"></div>
+        `;
+        wrap.appendChild(div);
+
+        const optsEl = document.getElementById(`opts-${qIdx}`);
+        item.options.forEach((opt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            const allBtns = optsEl.querySelectorAll('.option-btn');
+            allBtns.forEach(b => {
+              b.classList.remove('correct', 'wrong');
+              b.disabled = true;
+            });
+            const fb = document.getElementById(fbId);
+            fb.style.display = 'block';
+            if (oIdx === item.ans) {
+              btn.classList.add('correct');
+              fb.style.color = 'var(--success)';
+              fb.textContent = '✓ නිවැරදියි! ' + item.exp;
+            } else {
+              btn.classList.add('wrong');
+              allBtns[item.ans].classList.add('correct');
+              fb.style.color = 'var(--danger)';
+              fb.textContent = '✕ වැරදියි. ' + item.exp;
+            }
+          };
+          optsEl.appendChild(btn);
+        });
+      });
+    }
+
+    renderChips();
+    renderExperiments();
+    renderQuiz();
+  </script>
+</body>
+</html>
