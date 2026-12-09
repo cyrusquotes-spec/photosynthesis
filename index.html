@@ -15,7 +15,7 @@
       --bg-top: #07131a;
       --bg-mid: #0e242c;
       --bg-bot: #09171d;
-      --card-bg: rgba(16, 37, 45, 0.9);
+      --card-bg: rgba(16, 37, 45, 0.92);
       --card-border: rgba(126, 224, 167, 0.24);
       --text-main: #f1f8f4;
       --text-muted: #b7d2c4;
@@ -36,6 +36,21 @@
       min-height: 100vh;
       overflow-x: hidden;
       padding-bottom: 72px;
+    }
+
+    /* Hidden until button is clicked */
+    .toggle-section {
+      display: none;
+    }
+
+    .toggle-section.active {
+      display: block;
+      animation: fadeInSection 0.35s ease;
+    }
+
+    @keyframes fadeInSection {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Animated Sky & Nature Layer */
@@ -146,10 +161,10 @@
     /* Larger Butterflies */
     .butterfly {
       position: absolute;
-      width: 46px;
-      height: 36px;
+      width: 52px;
+      height: 40px;
       filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-      opacity: 0.94;
+      opacity: 0.95;
     }
 
     .butterfly .body-line {
@@ -157,7 +172,7 @@
       left: 50%;
       top: 4px;
       width: 3px;
-      height: 26px;
+      height: 30px;
       border-radius: 999px;
       background: #1b282e;
       transform: translateX(-50%);
@@ -167,8 +182,8 @@
     .butterfly .wing {
       position: absolute;
       top: 2px;
-      width: 22px;
-      height: 30px;
+      width: 25px;
+      height: 34px;
       border-radius: 75% 25% 65% 35%;
     }
 
@@ -188,7 +203,7 @@
     .butterfly.bf-1 {
       bottom: 22%;
       right: -60px;
-      animation: flutterPath1 16s ease-in-out infinite;
+      animation: flutterPath1 15s ease-in-out infinite;
     }
 
     .butterfly.bf-1 .wing {
@@ -199,8 +214,8 @@
     .butterfly.bf-2 {
       top: 34%;
       left: -60px;
-      transform: scale(1.12);
-      animation: flutterPath2 20s ease-in-out infinite 2s;
+      transform: scale(1.15);
+      animation: flutterPath2 18s ease-in-out infinite 1s;
     }
 
     .butterfly.bf-2 .wing {
@@ -211,8 +226,7 @@
     .butterfly.bf-3 {
       bottom: 12%;
       left: -60px;
-      transform: scale(0.92);
-      animation: flutterPath3 18s ease-in-out infinite 5s;
+      animation: flutterPath3 17s ease-in-out infinite 3s;
     }
 
     .butterfly.bf-3 .wing {
@@ -221,29 +235,23 @@
     }
 
     @keyframes flutterPath1 {
-      0% { right: -60px; transform: translateY(0) scale(1); opacity: 0; }
-      12% { opacity: 0.95; }
-      35% { right: 32vw; transform: translateY(-38px) scale(1.06); }
-      68% { right: 68vw; transform: translateY(22px) scale(0.98); }
-      88% { opacity: 0.95; }
-      100% { right: 112vw; transform: translateY(-18px) scale(1); opacity: 0; }
+      0% { right: -60px; transform: translateY(0) scale(1); opacity: 0.9; }
+      35% { right: 32vw; transform: translateY(-38px) scale(1.08); opacity: 0.95; }
+      68% { right: 68vw; transform: translateY(22px) scale(1); opacity: 0.95; }
+      100% { right: 112vw; transform: translateY(-18px) scale(1); opacity: 0.9; }
     }
 
     @keyframes flutterPath2 {
-      0% { left: -60px; transform: translateY(0) scale(1.08); opacity: 0; }
-      12% { opacity: 0.92; }
-      40% { left: 38vw; transform: translateY(34px) scale(1.15); }
-      75% { left: 76vw; transform: translateY(-28px) scale(1.05); }
-      88% { opacity: 0.92; }
-      100% { left: 112vw; transform: translateY(10px) scale(1.08); opacity: 0; }
+      0% { left: -60px; transform: translateY(0) scale(1.1); opacity: 0.9; }
+      40% { left: 38vw; transform: translateY(34px) scale(1.18); opacity: 0.95; }
+      75% { left: 76vw; transform: translateY(-28px) scale(1.08); opacity: 0.95; }
+      100% { left: 112vw; transform: translateY(10px) scale(1.1); opacity: 0.9; }
     }
 
     @keyframes flutterPath3 {
-      0% { left: -60px; transform: translateY(0) scale(0.92); opacity: 0; }
-      15% { opacity: 0.9; }
-      50% { left: 48vw; transform: translateY(-42px) scale(1); }
-      85% { opacity: 0.9; }
-      100% { left: 112vw; transform: translateY(-10px) scale(0.92); opacity: 0; }
+      0% { left: -60px; transform: translateY(0) scale(1); opacity: 0.9; }
+      50% { left: 48vw; transform: translateY(-42px) scale(1.08); opacity: 0.95; }
+      100% { left: 112vw; transform: translateY(-10px) scale(1); opacity: 0.9; }
     }
 
     @keyframes flapLeftLarge {
@@ -359,7 +367,7 @@
     }
 
     .home-hero {
-      min-height: calc(100vh - 96px);
+      min-height: calc(100vh - 104px);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -404,11 +412,14 @@
     }
 
     .btn-notes,
-    .btn-papers {
-      text-decoration: none;
+    .btn-papers,
+    .btn-exp {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 0.95rem;
+      padding: 12px 16px;
+      font-size: 0.92rem;
       font-weight: 700;
       display: inline-block;
     }
@@ -416,6 +427,12 @@
     .btn-notes {
       background: var(--accent);
       color: #07181e;
+    }
+
+    .btn-exp {
+      background: rgba(255, 209, 102, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(255, 209, 102, 0.45);
     }
 
     .btn-papers {
@@ -641,15 +658,15 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand-link" href="#home">🌿 ප්‍රභාසංශ්ලේෂණය</a>
+      <a class="brand-link" href="#home" onclick="showSection('home'); closeNavMenu();">🌿 ප්‍රභාසංශ්ලේෂණය</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" onclick="toggleNavMenu()">
         ☰ මෙනුව
       </button>
       <nav class="nav-links" id="navMenu">
-        <a href="#home" onclick="closeNavMenu()">Home</a>
-        <a href="#notes" onclick="closeNavMenu()">පාඩම් සටහන</a>
-        <a href="#experiments" onclick="closeNavMenu()">පරීක්ෂණ</a>
-        <a href="#papers" onclick="closeNavMenu()">පසුගිය O/L ප්‍රශ්න</a>
+        <a href="#home" onclick="showSection('home'); closeNavMenu();">Home</a>
+        <a href="#notes" onclick="showSection('notes'); closeNavMenu();">පාඩම් සටහන</a>
+        <a href="#experiments" onclick="showSection('experiments'); closeNavMenu();">පරීක්ෂණ</a>
+        <a href="#papers" onclick="showSection('papers'); closeNavMenu();">පසුගිය O/L ප්‍රශ්න</a>
       </nav>
     </div>
   </header>
@@ -664,13 +681,14 @@
         O/L විභාග රටාවේ පසුගිය ප්‍රශ්න පහසුවෙන් අධ්‍යයනය කරන්න.
       </p>
       <div class="home-actions">
-        <a class="btn-notes" href="#notes">📘 පාඩම් සටහන</a>
-        <a class="btn-papers" href="#papers">📝 පසුගිය O/L ප්‍රශ්න</a>
+        <button class="btn-notes" type="button" onclick="showSection('notes')">📘 පාඩම් සටහන</button>
+        <button class="btn-exp" type="button" onclick="showSection('experiments')">🔬 පරීක්ෂණ</button>
+        <button class="btn-papers" type="button" onclick="showSection('papers')">📝 පසුගිය O/L ප්‍රශ්න</button>
       </div>
     </section>
 
-    <!-- 2. පාඩම් සටහන -->
-    <section class="card" id="notes">
+    <!-- 2. පාඩම් සටහන (Hidden until clicked) -->
+    <section class="card toggle-section" id="notes">
       <h2>📘 පාඩම් සටහන</h2>
 
       <h3>1. පෝෂණ ආකාර සහ හැඳින්වීම</h3>
@@ -727,19 +745,4 @@
       </div>
 
       <p>
-        <strong>හරිතලව:</strong> ශාක සෛලවල පමණක් අන්තර්ගත ද්විපටලමය ඉන්ද්‍රියිකාවක් වන හරිතලව තුළ කොළ
-        පැහැති වර්ණකයක් (ක්ලොරොෆිල්) අඩංගු වන අතර එමගින් සූර්ය ශක්තිය අවශෝෂණය කර ගනියි.
-      </p>
-
-      <h3>3. ප්‍රභාසංශ්ලේෂණ ඵල සහ සමීකරණ</h3>
-      <ul>
-        <li>
-          <strong>ග්ලූකෝස් (C₆H₁₂O₆) සහ පිෂ්ටය:</strong> සෑදුණු ග්ලූකෝස් පිෂ්ටය ලෙස තාවකාලිකව පත්‍ර තුළ සංචිත වේ.
-        </li>
-        <li>
-          <strong>පරිවහනය සහ සංචිත පටක:</strong> පිෂ්ටයෙන් කොටසක් <strong>සුක්‍රෝස් (C₁₂H₂₂O₁₁)</strong> බවට
-          පත් වී <strong>ප්ලෝයම පටකය</strong> ඔස්සේ අනෙකුත් කොටස් වෙත පරිවහනය වේ. සංචිත පටක වෙත පරිසංක්‍රමණය වූ
-          සුක්‍රෝස් පිෂ්ටය බවට පරිවර්තනය කර සංචිත කෙරේ (නිදසුන්: ඵල, අල, මුල්, පත්‍ර).
-        </li>
-        <li>
-          <strong>ඔක්සිජන් (O₂):</strong> අතුරු 
+        <str
