@@ -15,17 +15,13 @@
       --bg-top: #07131a;
       --bg-mid: #0e242c;
       --bg-bot: #09171d;
-      --card-bg: rgba(16, 37, 45, 0.86);
+      --card-bg: rgba(16, 37, 45, 0.88);
       --card-border: rgba(126, 224, 167, 0.24);
       --text-main: #f1f8f4;
       --text-muted: #b7d2c4;
       --accent: #5ee69c;
       --accent-2: #6ad5ff;
       --gold: #ffd166;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
@@ -195,9 +191,9 @@
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(7, 19, 26, 0.9);
+      background: rgba(7, 19, 26, 0.92);
       border-bottom: 1px solid rgba(126, 224, 167, 0.2);
     }
 
@@ -220,6 +216,7 @@
       color: var(--accent);
       cursor: pointer;
       white-space: nowrap;
+      touch-action: manipulation;
     }
 
     .menu-toggle {
@@ -231,8 +228,10 @@
       border: 1px solid rgba(94, 230, 156, 0.35);
       border-radius: 10px;
       padding: 6px 12px;
+      font-family: inherit;
       font-size: 0.95rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .nav-links {
@@ -259,6 +258,7 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .nav-btn:hover,
@@ -296,7 +296,7 @@
     /* Main Layout */
     .container {
       position: relative;
-      z-index: 1;
+      z-index: 10;
       max-width: 940px;
       margin: 0 auto;
       padding: 20px 14px 0;
@@ -304,20 +304,14 @@
 
     .page-view {
       display: none;
-      animation: fadeView 0.25s ease;
     }
 
     .page-view.active {
       display: block;
     }
 
-    @keyframes fadeView {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .home-hero {
-      background: linear-gradient(135deg, rgba(22, 56, 66, 0.9), rgba(12, 30, 38, 0.94));
+      background: linear-gradient(135deg, rgba(22, 56, 66, 0.92), rgba(12, 30, 38, 0.95));
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 26px 18px;
@@ -359,11 +353,12 @@
     .action-secondary {
       border: none;
       border-radius: 12px;
-      padding: 11px 16px;
+      padding: 12px 16px;
       font-family: inherit;
       font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .action-primary {
@@ -540,6 +535,7 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .ans-box {
@@ -568,6 +564,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
     }
   </style>
 </head>
@@ -589,14 +586,14 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="nav-inner">
-      <button class="brand-btn" type="button" onclick="openPage('home')">🌿 ප්‍රභාසංශ්ලේෂණය</button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" onclick="toggleMenu()">
+      <button class="brand-btn" type="button" data-page="home">🌿 ප්‍රභාසංශ්ලේෂණය</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" id="menuToggleBtn">
         ☰ මෙනුව
       </button>
       <nav class="nav-links" id="navMenu">
-        <button class="nav-btn active" id="nav-home" type="button" onclick="openPage('home')">Home</button>
-        <button class="nav-btn" id="nav-notes" type="button" onclick="openPage('notes')">පාඩම් සටහන</button>
-        <button class="nav-btn" id="nav-papers" type="button" onclick="openPage('papers')">පසුගිය O/L ප්‍රශ්න</button>
+        <button class="nav-btn active" id="nav-home" type="button" data-page="home">Home</button>
+        <button class="nav-btn" id="nav-notes" type="button" data-page="notes">පාඩම් සටහන</button>
+        <button class="nav-btn" id="nav-papers" type="button" data-page="papers">පසුගිය O/L ප්‍රශ්න</button>
       </nav>
     </div>
   </header>
@@ -612,8 +609,8 @@
           O/L විභාග රටාවේ පසුගිය ප්‍රශ්න පහසුවෙන් අධ්‍යයනය කරන්න.
         </p>
         <div class="home-actions">
-          <button class="action-primary" type="button" onclick="openPage('notes')">📘 පාඩම් සටහන</button>
-          <button class="action-secondary" type="button" onclick="openPage('papers')">📝 පසුගිය O/L ප්‍රශ්න</button>
+          <button class="action-primary" type="button" data-page="notes">📘 පාඩම් සටහන</button>
+          <button class="action-secondary" type="button" data-page="papers">📝 පසුගිය O/L ප්‍රශ්න</button>
         </div>
       </div>
 
@@ -726,4 +723,8 @@
             <h3>ක්‍රියාකාරකම 2.1: හරිතලව චලනය</h3>
             <p>
               හයිඩ්‍රිල්ලා හෝ වැලිස්නේරියා ශාක පත්‍ර කොටසක් ජල බින්දුවක් සමඟ අණ්වීක්ෂයෙන් නිරීක්ෂණය කළ විට,
-              ක්ලෝරොෆිල් අඩංගු හරිතලව සූර්යාලෝකය ලැබෙන දිශාවට චලන
+              ක්ලෝරොෆිල් අඩංගු හරිතලව සූර්යාලෝකය ලැබෙන දිශාවට චලනය වන ආකාරය පෙනේ.
+            </p>
+          </div>
+
+   
