@@ -3,17 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ප්‍රභාසංශ්ලේෂණය | Home</title>
+  <title>ප්‍රභාසංශ්ලේෂණය | 11 ශ්‍රේණිය ජීව විද්‍යාව</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-top: #07131a;
+      --bg-mid: #0e242c;
+      --bg-bot: #09171d;
+      --card-bg: rgba(16, 37, 45, 0.84);
+      --card-border: rgba(126, 224, 167, 0.22);
+      --text-main: #f1f8f4;
+      --text-muted: #b7d2c4;
+      --accent: #5ee69c;
+      --accent-2: #6ad5ff;
+      --gold: #ffd166;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, #0b1915 0%, #10261e 55%, #0c1512 100%);
-      color: #f2f7f4;
-      line-height: 1.65;
+      font-family: system-ui, -apple-system, "Noto Sans Sinhala", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      line-height: 1.72;
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 20px 16px 48px;
+      padding-bottom: 64px;
     }
 
     /* Animated Sky & Nature Layer */
@@ -21,33 +43,67 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
       overflow: hidden;
+      z-index: 0;
     }
 
     .sun-glow {
       position: absolute;
-      top: -50px;
-      right: -40px;
-      width: 210px;
-      height: 210px;
+      top: -65px;
+      right: -55px;
+      width: 240px;
+      height: 240px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(253, 224, 71, 0.24), rgba(52, 211, 153, 0.05) 65%, transparent 75%);
-      animation: pulseGlow 5s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(255, 221, 120, 0.34) 0%, rgba(94, 230, 156, 0.08) 55%, transparent 72%);
+      animation: pulseSun 6s ease-in-out infinite;
     }
 
-    @keyframes pulseGlow {
-      from { transform: scale(0.95); opacity: 0.8; }
-      to { transform: scale(1.08); opacity: 1; }
+    @keyframes pulseSun {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.1); opacity: 1; }
     }
 
-    /* Flying Birds */
+    .leaf-particle {
+      position: absolute;
+      top: -30px;
+      width: 12px;
+      height: 7px;
+      border-radius: 100% 0 100% 0;
+      background: rgba(94, 230, 156, 0.45);
+      animation: fallLeaf linear infinite;
+    }
+
+    .leaf-particle:nth-child(2) { left: 10%; animation-duration: 11s; animation-delay: 0s; background: rgba(106, 213, 255, 0.35); }
+    .leaf-particle:nth-child(3) { left: 26%; animation-duration: 14s; animation-delay: 2.5s; }
+    .leaf-particle:nth-child(4) { left: 44%; animation-duration: 12s; animation-delay: 4s; background: rgba(255, 209, 102, 0.35); }
+    .leaf-particle:nth-child(5) { left: 63%; animation-duration: 15s; animation-delay: 1.5s; }
+    .leaf-particle:nth-child(6) { left: 79%; animation-duration: 13s; animation-delay: 5s; background: rgba(106, 213, 255, 0.35); }
+    .leaf-particle:nth-child(7) { left: 91%; animation-duration: 16s; animation-delay: 3s; }
+
+    @keyframes fallLeaf {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.8; }
+      50% {
+        transform: translateY(50vh) translateX(22px) rotate(160deg);
+      }
+      85% { opacity: 0.8; }
+      100% {
+        transform: translateY(105vh) translateX(-18px) rotate(340deg);
+        opacity: 0;
+      }
+    }
+
     .bird {
       position: absolute;
-      left: -60px;
-      width: 28px;
-      height: 14px;
-      animation: flyAcross linear infinite;
+      top: 14%;
+      left: -40px;
+      width: 22px;
+      height: 12px;
+      opacity: 0.72;
+      animation: flyBird 18s linear infinite;
     }
 
     .bird::before,
@@ -55,462 +111,618 @@
       content: "";
       position: absolute;
       top: 4px;
-      width: 14px;
-      height: 10px;
-      border-top: 2.5px solid rgba(226, 252, 239, 0.72);
+      width: 11px;
+      height: 7px;
+      border-top: 2px solid #d9fff0;
       border-radius: 50% 50% 0 0;
     }
 
     .bird::before {
       left: 0;
       transform-origin: right center;
-      animation: flapLeft 0.45s ease-in-out infinite alternate;
+      animation: wingLeft 0.45s ease-in-out infinite alternate;
     }
 
     .bird::after {
       right: 0;
       transform-origin: left center;
-      animation: flapRight 0.45s ease-in-out infinite alternate;
+      animation: wingRight 0.45s ease-in-out infinite alternate;
     }
 
-    .bird-1 { top: 11%; animation-duration: 18s; animation-delay: 0s; }
-    .bird-2 { top: 18%; animation-duration: 22s; animation-delay: -7s; transform: scale(0.82); }
-    .bird-3 { top: 25%; animation-duration: 25s; animation-delay: -13s; transform: scale(0.7); }
-
-    @keyframes flyAcross {
-      0% { transform: translateX(-80px) translateY(0px); }
-      25% { transform: translateX(28vw) translateY(-10px); }
-      50% { transform: translateX(55vw) translateY(8px); }
-      75% { transform: translateX(82vw) translateY(-6px); }
-      100% { transform: translateX(115vw) translateY(4px); }
+    .bird.bird-2 {
+      top: 20%;
+      animation-delay: 6s;
+      animation-duration: 21s;
+      transform: scale(0.8);
     }
 
-    @keyframes flapLeft {
-      from { transform: rotate(22deg); }
-      to { transform: rotate(-28deg); }
-    }
-
-    @keyframes flapRight {
-      from { transform: rotate(-22deg); }
-      to { transform: rotate(28deg); }
-    }
-
-    /* Butterflies */
-    .butterfly {
-      position: absolute;
-      width: 22px;
-      height: 18px;
-      animation: flutter ease-in-out infinite;
-    }
-
-    .wing {
-      position: absolute;
-      top: 0;
-      width: 11px;
-      height: 14px;
-      border-radius: 70% 30% 60% 40%;
-    }
-
-    .wing.left {
-      left: 0;
-      transform-origin: right center;
-      animation: wingLeft 0.28s ease-in-out infinite alternate;
-    }
-
-    .wing.right {
-      right: 0;
-      transform: scaleX(-1);
-      transform-origin: left center;
-      animation: wingRight 0.28s ease-in-out infinite alternate;
-    }
-
-    .bf-1 .wing { background: linear-gradient(135deg, #fbbf24, #f97316); }
-    .bf-2 .wing { background: linear-gradient(135deg, #38bdf8, #818cf8); }
-    .bf-3 .wing { background: linear-gradient(135deg, #f472b6, #fb7185); }
-
-    .bf-1 { top: 58%; left: 12%; animation-duration: 9s; }
-    .bf-2 { top: 72%; left: 68%; animation-duration: 11s; animation-delay: -3s; }
-    .bf-3 { top: 44%; left: 78%; animation-duration: 10s; animation-delay: -6s; }
-
-    @keyframes flutter {
-      0% { transform: translate(0px, 0px) rotate(4deg); }
-      25% { transform: translate(26px, -22px) rotate(-6deg); }
-      50% { transform: translate(48px, 8px) rotate(5deg); }
-      75% { transform: translate(18px, 20px) rotate(-5deg); }
-      100% { transform: translate(0px, 0px) rotate(4deg); }
+    @keyframes flyBird {
+      0% { left: -40px; }
+      100% { left: 108vw; }
     }
 
     @keyframes wingLeft {
-      from { transform: rotateY(0deg); }
-      to { transform: rotateY(68deg); }
+      from { transform: rotate(-22deg); }
+      to { transform: rotate(24deg); }
     }
 
     @keyframes wingRight {
-      from { transform: scaleX(-1) rotateY(0deg); }
-      to { transform: scaleX(-1) rotateY(68deg); }
+      from { transform: rotate(22deg); }
+      to { transform: rotate(-24deg); }
     }
 
-    /* Main Layout */
+    .butterfly {
+      position: absolute;
+      bottom: 18%;
+      right: -30px;
+      width: 16px;
+      height: 16px;
+      animation: flutterAcross 17s ease-in-out infinite;
+    }
+
+    .butterfly span {
+      position: absolute;
+      top: 0;
+      width: 8px;
+      height: 12px;
+      border-radius: 60% 40% 60% 40%;
+      background: rgba(255, 209, 102, 0.74);
+    }
+
+    .butterfly span:first-child {
+      left: 0;
+      transform-origin: right center;
+      animation: flapL 0.25s infinite alternate;
+    }
+
+    .butterfly span:last-child {
+      right: 0;
+      transform-origin: left center;
+      animation: flapR 0.25s infinite alternate;
+    }
+
+    @keyframes flutterAcross {
+      0% { right: -30px; transform: translateY(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      50% { right: 52vw; transform: translateY(-28px); }
+      85% { opacity: 0.9; }
+      100% { right: 108vw; transform: translateY(12px); opacity: 0; }
+    }
+
+    @keyframes flapL {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(65deg); }
+    }
+
+    @keyframes flapR {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(-65deg); }
+    }
+
+    /* Sticky Mobile Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 19, 26, 0.88);
+      border-bottom: 1px solid rgba(126, 224, 167, 0.18);
+    }
+
+    .nav-inner {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(94, 230, 156, 0.14);
+      color: var(--text-main);
+      border: 1px solid rgba(94, 230, 156, 0.35);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 14px 14px;
+      border-top: 1px solid rgba(126, 224, 167, 0.12);
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover {
+      background: rgba(94, 230, 156, 0.18);
+      color: var(--accent);
+    }
+
+    @media (min-width: 720px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0;
+        border-top: none;
+      }
+
+      .nav-links a {
+        padding: 6px 11px;
+        background: transparent;
+      }
+    }
+
+    /* Main Container */
     .container {
       position: relative;
       z-index: 1;
-      max-width: 820px;
+      max-width: 940px;
       margin: 0 auto;
+      padding: 20px 14px 0;
     }
 
-    .home-hero {
-      background: rgba(18, 42, 33, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(110, 231, 183, 0.25);
+    .hero {
+      background: linear-gradient(135deg, rgba(22, 56, 66, 0.88), rgba(12, 30, 38, 0.92));
+      border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 28px 22px;
-      text-align: center;
-      margin-bottom: 22px;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      padding: 24px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     .badge {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #a7f3d0;
-      font-size: 13px;
-      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.32);
+      padding: 4px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
+      font-size: clamp(1.45rem, 4.5vw, 2.1rem);
       color: #ffffff;
-    }
-
-    .sub {
-      color: #cfe4da;
-      font-size: 15px;
-      max-width: 580px;
-      margin: 0 auto;
-    }
-
-    .portal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 10px;
-    }
-
-    .portal-card {
-      background: rgba(19, 31, 26, 0.9);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .portal-card:hover {
-      transform: translateY(-4px);
-      border-color: #34d399;
-    }
-
-    .portal-card h2 {
-      font-size: 20px;
-      color: #6ee7b7;
       margin-bottom: 8px;
     }
 
-    .portal-card p {
-      color: #d5e5dd;
-      font-size: 14px;
-      margin-bottom: 18px;
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
     }
 
-    .btn-primary {
-      display: inline-block;
-      text-align: center;
-      width: 100%;
-      background: #10b981;
-      color: #052015;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 11px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: #38bdf8;
-      color: #061b29;
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    .top-bar {
+    .quick-pills {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
       flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .back-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ecfdf5;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 9px 15px;
-      border-radius: 10px;
+    .quick-pills a {
+      text-decoration: none;
+      font-size: 0.86rem;
+      color: #07181e;
+      background: var(--accent);
       font-weight: 600;
-      cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .quick-pills a.alt {
+      background: rgba(106, 213, 255, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(106, 213, 255, 0.38);
     }
 
     .card {
-      background: rgba(19, 31, 26, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(8px);
     }
 
-    .card h2 {
-      font-size: 19px;
-      color: #6ee7b7;
+    h2 {
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(126, 224, 167, 0.18);
+    }
+
+    h3 {
+      font-size: 1.03rem;
+      color: var(--accent-2);
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    ul, ol {
+      padding-left: 20px;
       margin-bottom: 10px;
     }
 
-    .eq {
-      background: #081510;
-      border-left: 4px solid #34d399;
-      padding: 14px;
-      border-radius: 10px;
-      margin-top: 12px;
-      font-weight: 600;
-      color: #a7f3d0;
+    li {
+      margin-bottom: 6px;
+      color: var(--text-main);
+      font-size: 0.94rem;
     }
 
-    ul { padding-left: 20px; }
-    li { margin-bottom: 8px; color: #dceae3; }
-
-    .q-item {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .eq-box {
+      background: rgba(5, 15, 20, 0.78);
+      border: 1px dashed rgba(94, 230, 156, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      font-size: 0.94rem;
+      color: #e8fff2;
+      overflow-x: auto;
     }
 
-    .q-item:first-child {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
-    }
-
-    .year-tag {
-      display: inline-block;
-      font-size: 12px;
+    .eq-highlight {
+      color: var(--gold);
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .pathway-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin: 8px 0 12px;
+      font-size: 0.88rem;
+    }
+
+    .step-chip {
+      background: rgba(94, 230, 156, 0.13);
+      border: 1px solid rgba(94, 230, 156, 0.3);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .step-chip.co2 {
+      background: rgba(106, 213, 255, 0.14);
+      border-color: rgba(106, 213, 255, 0.32);
+    }
+
+    .arrow {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sub-card {
+      background: rgba(9, 24, 31, 0.72);
+      border: 1px solid rgba(126, 224, 167, 0.16);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .extra-note {
+      background: rgba(255, 209, 102, 0.11);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.91rem;
+      color: #fff3d1;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .glossary-table th,
+    .glossary-table td {
+      border: 1px solid rgba(126, 224, 167, 0.2);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .glossary-table th {
+      background: rgba(94, 230, 156, 0.16);
+      color: var(--accent);
+    }
+
+    /* Past Paper Question Cards */
+    .q-item {
+      background: rgba(9, 24, 31, 0.76);
+      border: 1px solid rgba(106, 213, 255, 0.2);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-2);
+      background: rgba(106, 213, 255, 0.14);
       padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
 
-    .ans-btn {
+    details {
       margin-top: 8px;
-      background: #10b981;
-      color: #062116;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      background: rgba(94, 230, 156, 0.08);
+      border: 1px solid rgba(94, 230, 156, 0.24);
+      border-radius: 10px;
+      padding: 8px 12px;
     }
 
-    .ans-box {
-      display: none;
-      margin-top: 8px;
-      padding: 10px 13px;
-      background: rgba(16, 185, 129, 0.14);
-      border-left: 3px solid #34d399;
-      border-radius: 8px;
-      color: #d1fae5;
-      font-size: 14px;
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .ans-text {
+      margin-top: 6px;
+      color: #e4fff0;
+      font-size: 0.91rem;
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
     }
   </style>
 </head>
-<body>
-  <!-- Animated Birds & Butterflies -->
+<body id="top">
+  <!-- Animated Sky, Birds, Butterflies & Leaves -->
   <div class="sky-scene" aria-hidden="true">
     <div class="sun-glow"></div>
-    <div class="bird bird-1"></div>
+    <div class="leaf-particle"></div>
+    <div class="leaf-particle"></div>
+    <div class="leaf-particle"></div>
+    <div class="leaf-particle"></div>
+    <div class="leaf-particle"></div>
+    <div class="leaf-particle"></div>
+    <div class="bird"></div>
     <div class="bird bird-2"></div>
-    <div class="bird bird-3"></div>
-
-    <div class="butterfly bf-1">
-      <span class="wing left"></span>
-      <span class="wing right"></span>
-    </div>
-    <div class="butterfly bf-2">
-      <span class="wing left"></span>
-      <span class="wing right"></span>
-    </div>
-    <div class="butterfly bf-3">
-      <span class="wing left"></span>
-      <span class="wing right"></span>
-    </div>
+    <div class="butterfly"><span></span><span></span></div>
   </div>
 
-  <div class="container">
-    <!-- HOME VIEW -->
-    <section id="homeView" class="view active">
-      <div class="home-hero">
-        <span class="badge">11 ශ්‍රේණිය • විද්‍යාව</span>
-        <h1>ප්‍රභාසංශ්ලේෂණය (Photosynthesis)</h1>
-        <p class="sub">පාඩම් සටහන හෝ 2011 සිට 2024 දක්වා O/L Past Papers ප්‍රභාසංශ්ලේෂණය ප්‍රශ්න එකතුව වෙත පිවිසීමට පහළින් තෝරන්න.</p>
-      </div>
+  <!-- Mobile & Desktop Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">🌿 ප්‍රභාසංශ්ලේෂණය</div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" onclick="toggleMenu()">
+        ☰ මෙනුව
+      </button>
+      <nav class="nav-links" id="navMenu" onclick="closeMenuOnLink(event)">
+        <a href="#notes">පාඩම් සටහන</a>
+        <a href="#experiments">පරීක්ෂණ</a>
+        <a href="#role">කාර්යභාරය</a>
+        <a href="#past-papers">පසුගිය O/L ප්‍රශ්න</a>
+      </nav>
+    </div>
+  </header>
 
-      <div class="portal-grid">
-        <div class="portal-card">
-          <div>
-            <h2>📘 පාඩම් සටහන (Notes)</h2>
-            <p>ප්‍රභාසංශ්ලේෂණ සමීකරණය, පත්‍රයේ අනුවර්තන, බලපාන සාධක සහ ඉක්මන් පුහුණු ප්‍රශ්න.</p>
-          </div>
-          <button class="btn-primary" onclick="openView('notesView')">Notes වෙත යන්න →</button>
-        </div>
-
-        <div class="portal-card">
-          <div>
-            <h2>📄 O/L Past Papers (2011 – 2024)</h2>
-            <p>2011 සිට 2024 දක්වා O/L විභාග ප්‍රශ්න පත්‍ර වලට අදාළ ප්‍රභාසංශ්ලේෂණය ප්‍රශ්න හා පිළිතුරු.</p>
-          </div>
-          <button class="btn-primary btn-secondary" onclick="openView('papersView')">Past Papers වෙත යන්න →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- NOTES VIEW -->
-    <section id="notesView" class="view">
-      <div class="top-bar">
-        <button class="back-btn" onclick="openView('homeView')">← Home</button>
-        <span class="badge">පාඩම් සටහන</span>
-      </div>
-
-      <div class="card">
-        <h2>ප්‍රභාසංශ්ලේෂණය හැඳින්වීම</h2>
-        <p>හරිත ශාක මඟින් ආලෝක ශක්තිය උරාගෙන, කාබන් ඩයොක්සයිඩ් සහ ජලය භාවිතයෙන් ග්ලූකෝස් නිපදවා ඔක්සිජන් පිට කරන ක්‍රියාවලියයි.</p>
-        <div class="eq">6CO₂ + 6H₂O —(ආලෝකය / හරිතප්‍රද)—> C₆H₁₂O₆ + 6O₂</div>
-      </div>
-
-      <div class="card">
-        <h2>1. පත්‍රයේ අනුවර්තන</h2>
-        <ul>
-          <li><strong>පළල් හා පැතලි පත්‍ර තලය:</strong> උපරිම ආලෝකය සහ CO₂ ග්‍රහණය සඳහා වැඩි පෘෂ්ඨ වර්ගඵලයක් ලබා දෙයි.</li>
-          <li><strong>පූටිකා (Stomata):</strong> වායු හුවමාරුව (CO₂ ඇතුළු වීම සහ O₂ පිට වීම) පාලනය කරයි.</li>
-          <li><strong>හරිතලව හා හරිතප්‍රද:</strong> ආලෝක ශක්තිය උරා ගනී.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>2. ප්‍රභාසංශ්ලේෂණ වේගයට බලපාන සාධක</h2>
-        <ul>
-          <li><strong>ආලෝක තීව්‍රතාව:</strong> යම් සීමාවක් දක්වා වැඩි වන විට වේගය ඉහළ යයි.</li>
-          <li><strong>CO₂ සාන්ද්‍රණය:</strong> සාමාන්‍යයෙන් සීමාකාරී සාධකයක් ලෙස ක්‍රියා කරයි.</li>
-          <li><strong>උෂ්ණත්වය:</strong> එන්සයිම ක්‍රියාකාරිත්වයට ගැළපෙන ප්‍රශස්ත උෂ්ණත්වයකදී වඩාත් හොඳින් සිදු වේ.</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h2>3. ඉක්මන් පුහුණු ප්‍රශ්න</h2>
-        <div class="q-item">
-          <p><strong>ප්‍රශ්නය:</strong> ප්‍රභාසංශ්ලේෂණයේදී පිට වන වායුව කුමක්ද?</p>
-          <button class="ans-btn" onclick="toggleBox('n1')">පිළිතුර බලන්න</button>
-          <div id="n1" class="ans-box">ඔක්සිජන් (O₂) වායුව පිට වේ.</div>
-        </div>
-        <div class="q-item">
-          <p><strong>ප්‍රශ්නය:</strong> වායු හුවමාරුව සිදු වන්නේ පත්‍රයේ කුමන ව්‍යුහය හරහාද?</p>
-          <button class="ans-btn" onclick="toggleBox('n2')">පිළිතුර බලන්න</button>
-          <div id="n2" class="ans-box">පූටිකා (Stomata) හරහා.</div>
-        </div>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">11 ශ්‍රේණිය ජීව විද්‍යාව • 02 වන පරිච්ඡේදය</span>
+      <h1>ප්‍රභාසංශ්ලේෂණය (Photosynthesis)</h1>
+      <p>
+        11 ශ්‍රේණිය පෙළපොතේ <strong>ප්‍රභාසංශ්ලේෂණය</strong> පාඩමේ සම්පූර්ණ
+        <strong>පාඩම් සටහන</strong> සහ 2010–2024 විභාග රටාවට අනුව සැකසූ
+        <strong>පසුගිය O/L ප්‍රශ්න</strong> මෙහි ඇතුළත් වේ.
+      </p>
+      <div class="quick-pills">
+        <a href="#notes">පාඩම් සටහන</a>
+        <a href="#past-papers" class="alt">පසුගිය O/L ප්‍රශ්න (2010–2024)</a>
       </div>
     </section>
 
-    <!-- O/L PAST PAPERS VIEW (2011 - 2024) -->
-    <section id="papersView" class="view">
-      <div class="top-bar">
-        <button class="back-btn" onclick="openView('homeView')">← Home</button>
-        <span class="badge">O/L Past Papers • 2011 – 2024</span>
+    <!-- පාඩම් සටහන -->
+    <section class="card" id="notes">
+      <h2>📘 පාඩම් සටහන</h2>
+
+      <h3>1. පෝෂණ ආකාර සහ හැඳින්වීම</h3>
+      <ul>
+        <li>
+          <strong>විෂමපෝෂී පෝෂණ ක්‍රමය:</strong> ආහාර සඳහා වෙනත් ජීවීන් මත යැපෙන පෝෂණ ක්‍රමය යි
+          (උදා: ගවයා, කොකා).
+        </li>
+        <li>
+          <strong>ස්වයංපෝෂී පෝෂණ ක්‍රමය:</strong> හරිත ශාක තමාට අවශ්‍ය ආහාර තමා තුළ ම නිපදවා ගැනීම
+          ස්වයංපෝෂී පෝෂණ ක්‍රමයකි. අනෙකුත් ජීවීන් එම ආහාර මත ඍජුව හෝ වක්‍රව යැපෙමින් පැවැත්ම තහවුරු කර ගනිති.
+        </li>
+      </ul>
+      <div class="eq-box">
+        <strong>ප්‍රභාසංශ්ලේෂණය:</strong>
+        සූර්යාලෝකයේ අඩංගු ශක්තිය උපයෝගි කරගෙන කාබන් ඩයොක්සයිඩ් හා ජලය අමුද්‍රව්‍ය ලෙස යොදාගෙන
+        හරිතප්‍රද අඩංගු සෛල තුළ සිදුවන ආහාර සංශ්ලේෂණ ක්‍රියාවලිය ප්‍රභාසංශ්ලේෂණය ලෙස හැඳින්වේ.
       </div>
 
-      <div class="card">
-        <h2>2011 – 2024 O/L ප්‍රභාසංශ්ලේෂණය ප්‍රශ්න එකතුව</h2>
-        <p>පහත දැක්වෙන්නේ 2011 සිට 2024 දක්වා O/L විභාග රටාවට අනුව සැකසූ ප්‍රභාසංශ්ලේෂණය පුහුණු ප්‍රශ්නයි. ඕනෑම ප්‍රශ්නයක පිළිතුර බැලීමට button එක tap කරන්න.</p>
+      <h3>2. ප්‍රභාසංශ්ලේෂණය කෙරෙහි බලපාන සාධක</h3>
+      <ul>
+        <li><strong>හරිතප්‍රද</strong> (Chlorophyll)</li>
+        <li><strong>හිරු එළිය</strong> (Sunlight)</li>
+        <li><strong>ජලය</strong> (H₂O)</li>
+        <li><strong>කාබන් ඩයොක්සයිඩ්</strong> (CO₂)</li>
+      </ul>
 
-        <div class="q-item">
-          <span class="year-tag">2011 – 2012 රටාව</span>
-          <p><strong>1.</strong> ජලජ ශාකයක් භාවිත කර ප්‍රභාසංශ්ලේෂණයේදී වායුවක් පිට වන බව පෙන්වන පරීක්ෂණයේදී එකතු වන වායුව හඳුනා ගන්නේ කෙසේද?</p>
-          <button class="ans-btn" onclick="toggleBox('p1')">පිළිතුර බලන්න</button>
-          <div id="p1" class="ans-box">දැල්වෙන ගිනිකූරක් ළං කළ විට දැල්ල වඩාත් දීප්තිමත්ව දැල්වේ (එය ඔක්සිජන් O₂ වායුවයි).</div>
-        </div>
+      <p><strong>ජලය ලබා ගන්නා සහ පත්‍රයට ගමන් කරන ආකාරය:</strong> භෞමික ශාක පාංශු ජලය මූලකේශ හරහා ආස්‍රැතිය මගින් ලබා ගනී. පත්‍රය පුරා ජලය බෙදාහැරීම පත්‍රය තුළ විහිදුණු නාරටි ඔස්සේ සිදු වේ.</p>
+      <div class="pathway-flow">
+        <span class="step-chip">පාංශු ජලය (මූලකේශ - ආස්‍රැතිය)</span>
+        <span class="arrow">→</span>
+        <span class="step-chip">මුලේ බාහිකය</span>
+        <span class="arrow">→</span>
+        <span class="step-chip">අන්තශ්චර්මය</span>
+        <span class="arrow">→</span>
+        <span class="step-chip">මුලේ ශෛලමය</span>
+        <span class="arrow">→</span>
+        <span class="step-chip">කඳේ ශෛලම</span>
+        <span class="arrow">→</span>
+        <span class="step-chip">පත්‍ර නාරටි</span>
+        <span class="arrow">→</span>
+        <span class="step-chip">පත්‍ර මධ්‍ය සෛල</span>
+      </div>
 
-        <div class="q-item">
-          <span class="year-tag">2013 – 2015 රටාව</span>
-          <p><strong>2.</strong> පත්‍රයක පිෂ්ඨය ඇති බව පරීක්ෂා කිරීමට පෙර පත්‍රය එතනෝල් (ඇල්කොහොල්) වල තම්බන්නේ ඇයි?</p>
-          <button class="ans-btn" onclick="toggleBox('p2')">පිළිතුර බලන්න</button>
-          <div id="p2" class="ans-box">හරිතප්‍රද ඉවත් කර පත්‍රය දුඹුරු/සුදු පැහැයට හරවා ගැනීමට — එවිට අයඩින් ද්‍රාවණය එක් කළ විට නිල්-කළු පැහැය පැහැදිලිව නිරීක්ෂණය කළ හැක.</div>
-        </div>
+      <p><strong>කාබන් ඩයොක්සයිඩ් ලබා ගන්නා ආකාරය:</strong> වායුගෝලයෙන් ලබා ගනී.</p>
+      <div class="pathway-flow">
+        <span class="step-chip co2">වායුගෝලය</span>
+        <span class="arrow">→</span>
+        <span class="step-chip co2">පුටිකා හරහා විසරණය</span>
+        <span class="arrow">→</span>
+        <span class="step-chip co2">අන්තර් සෛලීය අවකාශ</span>
+        <span class="arrow">→</span>
+        <span class="step-chip co2">පත්‍ර සෛල</span>
+      </div>
 
-        <div class="q-item">
-          <span class="year-tag">2016 – 2018 රටාව</span>
-          <p><strong>3.</strong> පත්‍රයක කොටසක් කළු කඩදාසියකින් ආවරණය කර ආලෝකයේ තබා පසුව අයඩින් පරීක්ෂාව කළ විට ආවරණය කළ කොටසේ වර්ණය වෙනස් නොවන්නේ ඇයි?</p>
-          <button class="ans-btn" onclick="toggleBox('p3')">පිළිතුර බලන්න</button>
-          <div id="p3" class="ans-box">ආලෝකය නොලැබීම නිසා එම කොටසේ ප්‍රභාසංශ්ලේෂණය සිදු නොවූ බැවින් පිෂ්ඨය තැන්පත් වී නැත.</div>
-        </div>
+      <p>
+        <strong>හරිතලව:</strong> ශාක සෛලවල පමණක් අන්තර්ගත ද්විපටලමය ඉන්ද්‍රියිකාවක් වන හරිතලව තුළ කොළ
+        පැහැති වර්ණකයක් (ක්ලොරොෆිල්) අඩංගු වන අතර එමගින් සූර්ය ශක්තිය අවශෝෂණය කර ගනියි.
+      </p>
 
-        <div class="q-item">
-          <span class="year-tag">2019 – 2021 රටාව</span>
-          <p><strong>4.</strong> ප්‍රභාසංශ්ලේෂණයේදී නිපදවෙන ග්ලූකෝස් ශාකය තුළ ගබඩා කර තබන්නේ බොහෝ විට කුමන ආකාරයෙන්ද?</p>
-          <button class="ans-btn" onclick="toggleBox('p4')">පිළිතුර බලන්න</button>
-          <div id="p4" class="ans-box">පිෂ්ඨය (Starch) ලෙස ගබඩා කර තබයි.</div>
-        </div>
+      <h3>3. ප්‍රභාසංශ්ලේෂණ ඵල සහ සමීකරණ</h3>
+      <ul>
+        <li>
+          <strong>ග්ලූකෝස් (C₆H₁₂O₆) සහ පිෂ්ටය:</strong> සෑදුණු ග්ලූකෝස් පිෂ්ටය ලෙස තාවකාලිකව පත්‍ර තුළ සංචිත වේ.
+        </li>
+        <li>
+          <strong>පරිවහනය සහ සංචිත පටක:</strong> පිෂ්ටයෙන් කොටසක් <strong>සුක්‍රෝස් (C₁₂H₂₂O₁₁)</strong> බවට
+          පත් වී <strong>ප්ලෝයම පටකය</strong> ඔස්සේ අනෙකුත් කොටස් වෙත පරිවහනය වේ. සංචිත පටක වෙත පරිසංක්‍රමණය වූ
+          සුක්‍රෝස් පිෂ්ටය බවට පරිවර්තනය කර සංචිත කෙරේ (නිදසුන්: ඵල, අල, මුල්, පත්‍ර).
+        </li>
+        <li>
+          <strong>ඔක්සිජන් (O₂):</strong> අතුරු ඵලයක් ලෙස නිපදවෙන අතර පුටිකා හරහා විසරණයෙන් වායුගෝලයට ගමන් කරයි.
+        </li>
+      </ul>
 
-        <div class="q-item">
-          <span class="year-tag">2022 – 2024 රටාව</span>
-          <p><strong>5.</strong> CO₂ සාන්ද්‍රණය හෝ ආලෝක තීව්‍රතාව ඉහළ නංවද්දී ප්‍රභාසංශ්ලේෂණ වේගය යම් අවස්ථාවකින් පසු තවදුරටත් ඉහළ නොයන්නේ ඇයි?</p>
-          <button class="ans-btn" onclick="toggleBox('p5')">පිළිතුර බලන්න</button>
-          <div id="p5" class="ans-box">වෙනත් සාධකයක් (උදා: CO₂, ආලෝකය හෝ උෂ්ණත්වය) සීමාකාරී සාධකයක් බවට පත් වන නිසා.</div>
-        </div>
+      <div class="eq-box">
+        <strong>වචන සමීකරණය:</strong><br />
+        කාබන් ඩයොක්සයිඩ් + ජලය → (හිරු එළිය / හරිතප්‍රද) → ග්ලූකෝස් + ඔක්සිජන්
+        <span class="eq-highlight">
+          තුලිත රසායනික සමීකරණය:
+          6CO₂(g) + 6H₂O(l) → (හිරු එළිය, හරිතප්‍රද) → C₆H₁₂O₆(s) + 6O₂(g)
+        </span>
+      </div>
+
+      <div class="extra-note">
+        <strong>අමතර දැනුමට:</strong> ප්‍රභාසංශ්ලේෂණයේ දී හරිත ශාක විසින් හිරු එළියේ ඇති
+        <strong>රතු හා නිල්</strong> වර්ණ අවශෝෂණය කර ගනියි.
       </div>
     </section>
-  </div>
 
-  <script>
-    function openView(viewId) {
-      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-      const target = document.getElementById(viewId);
-      if (target) {
-        target.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
+    <!-- ක්‍රියාකාරකම් සහ පරීක්ෂණ -->
+    <section class="card" id="experiments">
+      <h2>🔬 ක්‍රියාකාරකම් සහ පරීක්ෂණ</h2>
+      <div class="grid-2">
+        <div class="sub-card">
+          <h3>ක්‍රියාකාරකම 2.1: හරිතලව චලනය</h3>
+          <p>
+            හයිඩ්‍රිල්ලා හෝ වැලිස්නේරියා ශාක පත්‍ර කොටසක් ජල බින්දුවක් සමඟ අණ්වීක්ෂයෙන් නිරීක්ෂණය කළ විට,
+            ක්ලෝරොෆිල් අඩංගු හරිතලව සූර්යාලෝකය ලැබෙන දිශාවට චලනය වන ආකාරය පෙනේ.
+          </p>
+        </div>
 
-    function toggleBox(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.style.display = el.style.display === 'block' ? 'none' : 'block';
-      }
-    }
-  </script>
-</body>
-            </html>
+        <div class="sub-card">
+          <h3>ක්‍රියාකාරකම 2.2: පිෂ්ට පරීක්ෂාව</h3>
+          <p>
+            පත්‍රය ජලයේ තම්බා, මද්‍යසාර අඩංගු කැකෑරුම් නළයක දමා <strong>ජල තාපකයක</strong> බහා තම්බයි
+            (මද්‍යසාර ගිනි ගන්නාසුලු නිසා). හරිතප්‍රද මද්‍යසාරයේ දිය වී පත්‍රය සුදු වේ. ජලයෙන් සෝදා
+            <strong>අයඩීන්</strong> දැමූ විට <strong>නිල් හෝ තද දම්</strong> පැහැ වුවහොත් පිෂ්ටය ඇත.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <h3>ක්‍රියාකාරකම 2.3: හිරු එළිය අවශ්‍යතාව</h3>
+          <p>
+            පැය 48ක් අඳුරේ තැබූ ශාකයක (පිෂ්ටය ඉවත් කිරීමට) A පත්‍රය කළු පොලිතීනයෙන් ද B පත්‍රය අවර්ණ
+            පොලිතීනයෙන් ද ආවරණය කර පැය 3–5ක් හිරු එළියේ තබා පිෂ්ට පරීක්ෂාව කරයි. කළු පොලිතීන් කොටසේ
+            වර්ණ විපර්යාසයක් නැත; හිරු එළිය ලැබුණු කොටස් නිල්/තද දම් වේ.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <h3>ක්‍රියාකාරකම 2.4: CO₂ අවශ්‍යතාව</h3>
+          <p>
+            D පත්‍රය <strong>KOH ද්‍රාවණය</strong> ඇති බෑගයකත්, C පත්‍රය <strong>ජලය</strong> ඇති බෑගයකත්
+            වායුරෝධකව ගැට ගසා පැය 3–5ක් හිරු එළියේ තබයි. KOH මගින් CO₂ අවශෝෂණය කරන බැවින් D පත්‍රයට
+            වර්ණ විපර්යාසයක් නැත; C පත්‍රය නිල්/තද දම් පැහැ වේ.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <h3>ක්‍රියාකාරකම 2.5: හරිතප්‍රද අවශ්‍යතාව</h3>
+          <p>
+            විචිත්‍ර පත්‍ර සහිත (සුදු වද / ක්‍රෝටන්) පත්‍රයක පිෂ්ට පරීක්ෂාව කළ විට කොළ කොටස් නිල්/තද දම් වන
+            අතර සුදු/විචිත්‍ර කොටස්වල වර්ණ විපර්යාසයක් නැත. <em>(ජලය අවශ්‍ය බව පෙන්වීමට ශාකය මිය යන බැවින්
+            විද්‍යාගාර පරීක්ෂණයක් කළ නොහැක; ඒ සඳහා ¹⁸O සමස්ථානික ඔක්සිජන් අඩංගු ජලය භාවිත කර ඇත.)</em>
+          </p>
+        </div>
+
+        <div class="sub-card">
   
