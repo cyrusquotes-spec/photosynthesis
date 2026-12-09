@@ -43,16 +43,6 @@
       display: none;
     }
 
-    .toggle-section.active {
-      display: block;
-      animation: fadeInSection 0.35s ease;
-    }
-
-    @keyframes fadeInSection {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* Animated Sky & Nature Layer */
     .sky-scene {
       position: fixed;
@@ -414,7 +404,7 @@
     .btn-notes,
     .btn-papers,
     .btn-exp {
-      border: none;
+      text-decoration: none;
       cursor: pointer;
       font-family: inherit;
       border-radius: 12px;
@@ -658,15 +648,15 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand-link" href="#home" onclick="showSection('home'); closeNavMenu();">🌿 ප්‍රභාසංශ්ලේෂණය</a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" onclick="toggleNavMenu()">
+      <a class="brand-link" href="#home" data-target="home">🌿 ප්‍රභාසංශ්ලේෂණය</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" id="menuToggleBtn">
         ☰ මෙනුව
       </button>
       <nav class="nav-links" id="navMenu">
-        <a href="#home" onclick="showSection('home'); closeNavMenu();">Home</a>
-        <a href="#notes" onclick="showSection('notes'); closeNavMenu();">පාඩම් සටහන</a>
-        <a href="#experiments" onclick="showSection('experiments'); closeNavMenu();">පරීක්ෂණ</a>
-        <a href="#papers" onclick="showSection('papers'); closeNavMenu();">පසුගිය O/L ප්‍රශ්න</a>
+        <a href="#home" data-target="home">Home</a>
+        <a href="#notes" data-target="notes">පාඩම් සටහන</a>
+        <a href="#experiments" data-target="experiments">පරීක්ෂණ</a>
+        <a href="#papers" data-target="papers">පසුගිය O/L ප්‍රශ්න</a>
       </nav>
     </div>
   </header>
@@ -681,9 +671,9 @@
         O/L විභාග රටාවේ පසුගිය ප්‍රශ්න පහසුවෙන් අධ්‍යයනය කරන්න.
       </p>
       <div class="home-actions">
-        <button class="btn-notes" type="button" onclick="showSection('notes')">📘 පාඩම් සටහන</button>
-        <button class="btn-exp" type="button" onclick="showSection('experiments')">🔬 පරීක්ෂණ</button>
-        <button class="btn-papers" type="button" onclick="showSection('papers')">📝 පසුගිය O/L ප්‍රශ්න</button>
+        <a class="btn-notes" href="#notes" data-target="notes">📘 පාඩම් සටහන</a>
+        <a class="btn-exp" href="#experiments" data-target="experiments">🔬 පරීක්ෂණ</a>
+        <a class="btn-papers" href="#papers" data-target="papers">📝 පසුගිය O/L ප්‍රශ්න</a>
       </div>
     </section>
 
@@ -745,4 +735,14 @@
       </div>
 
       <p>
-        <str
+        <strong>හරිතලව:</strong> ශාක සෛලවල පමණක් අන්තර්ගත ද්විපටලමය ඉන්ද්‍රියිකාවක් වන හරිතලව තුළ කොළ
+        පැහැති වර්ණකයක් (ක්ලොරොෆිල්) අඩංගු වන අතර එමගින් සූර්ය ශක්තිය අවශෝෂණය කර ගනියි.
+      </p>
+
+      <h3>3. ප්‍රභාසංශ්ලේෂණ ඵල සහ සමීකරණ</h3>
+      <ul>
+        <li>
+          <strong>ග්ලූකෝස් (C₆H₁₂O₆) සහ පිෂ්ටය:</strong> සෑදුණු ග්ලූකෝස් පිෂ්ටය ලෙස තාවකාලිකව පත්‍ර තුළ සංචිත වේ.
+        </li>
+        <li>
+          <strong>පරිවහනය සහ සංචිත පටක:
