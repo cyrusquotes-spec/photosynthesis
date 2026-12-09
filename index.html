@@ -51,7 +51,10 @@
     ul { padding-left: 20px; }
     .eq-box { background: rgba(5, 15, 20, 0.85); border: 1px dashed rgba(94, 230, 156, 0.45); border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 0.92rem; }
     .eq-highlight { color: #ffd166; font-weight: 700; display: block; margin-top: 6px; }
-    .sub-card { background: rgba(9, 24, 31, 0.78); border: 1px solid rgba(126, 224, 167, 0.16); border-radius: 14px; padding: 13px; margin-bottom: 12px; }
+    .sub-card { background: rgba(9, 24, 31, 0.82); border: 1px solid rgba(126, 224, 167, 0.2); border-radius: 14px; padding: 13px; margin-bottom: 14px; }
+    .diagram-box { margin-top: 10px; background: rgba(6, 17, 23, 0.9); border: 1px solid rgba(106, 213, 255, 0.25); border-radius: 12px; padding: 10px; text-align: center; }
+    .diagram-box svg { width: 100%; max-width: 340px; height: auto; display: block; margin: 0 auto; }
+    .diagram-cap { font-size: 0.8rem; color: #b7d2c4; margin-top: 6px; margin-bottom: 0; }
     .q-item { background: rgba(9, 24, 31, 0.78); border: 1px solid rgba(106, 213, 255, 0.22); border-radius: 14px; padding: 13px; margin-bottom: 12px; }
     details.ans-box { margin-top: 8px; background: rgba(94, 230, 156, 0.1); border-radius: 10px; padding: 8px 12px; }
     details.ans-box summary { cursor: pointer; color: #5ee69c; font-weight: 700; font-size: 0.9rem; }
@@ -69,7 +72,7 @@
     <section class="home-hero">
       <span class="badge">11 ශ්‍රේණිය ජීව විද්‍යාව • 02 වන පරිච්ඡේදය</span>
       <h1>ප්‍රභාසංශ්ලේෂණය (Photosynthesis)</h1>
-      <p>පාඩම් සටහන, ක්‍රියාකාරකම් සහ 2010–2024 O/L පසුගිය ප්‍රශ්න බැලීමට පහළ බොත්තම් මත tap කරන්න.</p>
+      <p>පාඩම් සටහන, රූප සටහන් සහිත ක්‍රියාකාරකම් සහ 2010–2024 O/L පසුගිය ප්‍රශ්න බැලීමට පහළ බොත්තම් මත tap කරන්න.</p>
     </section>
 
     <details class="main-dropdown">
@@ -106,15 +109,113 @@
       </div>
     </details>
 
-    <details class="main-dropdown">
+    <details class="main-dropdown" open>
       <summary class="section-btn btn-exp-sum"><span>🔬 ක්‍රියාකාරකම් සහ පරීක්ෂණ</span><span>▼</span></summary>
       <div class="dropdown-body">
-        <div class="sub-card"><h3>2.1 හරිතලව චලනය</h3><p>හයිඩ්‍රිල්ලා / වැලිස්නේරියා පත්‍රය අණ්වීක්ෂයෙන් බැලූ විට හරිතලව ආලෝකය දෙසට චලනය වේ.</p></div>
-        <div class="sub-card"><h3>2.2 පිෂ්ට පරීක්ෂාව</h3><p>පත්‍රය තම්බා, මද්‍යසාර ඇති නළයක දමා <strong>ජල තාපකයක</strong> රත් කර (මද්‍යසාර ගිනි ගන්නාසුලු නිසා) අයඩීන් දැමූ විට පිෂ්ටය ඇත්නම් <strong>නිල් හෝ තද දම්</strong> පැහැ වේ.</p></div>
-        <div class="sub-card"><h3>2.3 හිරු එළිය අවශ්‍යතාව</h3><p>පැය 48ක් අඳුරේ තැබූ ශාකයක කළු පොලිතීන් ඇති කොටසේ වර්ණ වෙනසක් නැත; ආලෝකය ලැබුණු කොටස් නිල්/තද දම් වේ.</p></div>
-        <div class="sub-card"><h3>2.4 CO₂ අවශ්‍යතාව</h3><p><strong>KOH ද්‍රාවණය</strong> ඇති බෑගයේ CO₂ උරා ගන්නා බැවින් වර්ණ වෙනසක් නැත; <strong>ජලය</strong> ඇති පාලක බෑගයේ පත්‍රය නිල්/තද දම් වේ.</p></div>
-        <div class="sub-card"><h3>2.5 හරිතප්‍රද අවශ්‍යතාව</h3><p>විචිත්‍ර පත්‍රයේ කොළ කොටස් නිල්/තද දම් වන අතර සුදු කොටස් වෙනස් නොවේ. ජලයට ශාකය මිය යන බැවින් <strong>¹⁸O</strong> ජලය භාවිත කර ඇත.</p></div>
-        <div class="sub-card"><h3>2.6 O₂ වායුව නිපදවීම</h3><p>ජලරුහ ශාකයෙන් එන වායුවට පුළිඟු කීරක් ඇතුළු කළ විට <strong>දීප්තිමත්ව දැල්වෙන</strong> බැවින් එය O₂ බව තහවුරු වේ (මුලින් පෙන්වා දුන්නේ <strong>ලැවෝසියර්</strong>).</p></div>
+        <!-- 2.1 -->
+        <div class="sub-card">
+          <h3>2.1 හරිතලව චලනය</h3>
+          <p>හයිඩ්‍රිල්ලා / වැලිස්නේරියා පත්‍රය අණ්වීක්ෂයෙන් බැලූ විට හරිතලව ආලෝකය දෙසට චලනය වේ.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="18" width="210" height="84" rx="14" fill="#13343d" stroke="#5ee69c" stroke-width="2"/>
+              <circle cx="155" cy="42" r="9" fill="#5ee69c"/>
+              <circle cx="178" cy="60" r="9" fill="#5ee69c"/>
+              <circle cx="160" cy="80" r="9" fill="#5ee69c"/>
+              <circle cx="195" cy="45" r="8" fill="#5ee69c"/>
+              <line x1="255" y1="60" x2="310" y2="60" stroke="#ffd166" stroke-width="3"/>
+              <polygon points="250,60 264,53 264,67" fill="#ffd166"/>
+              <text x="255" y="38" fill="#ffd166" font-size="12" font-weight="bold">හිරු එළිය</text>
+              <text x="36" y="64" fill="#b7d2c4" font-size="11">හරිතලව</text>
+            </svg>
+            <p class="diagram-cap">රූපය 2.1: ආලෝකය ලැබෙන දිශාවට හරිතලව චලනය වීම</p>
+          </div>
+        </div>
+
+        <!-- 2.2 -->
+        <div class="sub-card">
+          <h3>2.2 පිෂ්ට පරීක්ෂාව</h3>
+          <p>පත්‍රය තම්බා, මද්‍යසාර ඇති නළයක දමා <strong>ජල තාපකයක</strong> රත් කර (මද්‍යසාර ගිනි ගන්නාසුලු නිසා) අයඩීන් දැමූ විට පිෂ්ටය ඇත්නම් <strong>නිල් හෝ තද දම්</strong> පැහැ වේ.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="75" y="42" width="130" height="72" rx="8" fill="rgba(106,213,255,0.22)" stroke="#6ad5ff" stroke-width="2"/>
+              <rect x="118" y="16" width="44" height="74" rx="12" fill="rgba(255,255,255,0.12)" stroke="#f1f8f4" stroke-width="2"/>
+              <ellipse cx="140" cy="68" rx="14" ry="7" fill="#4b6cb7" stroke="#9be7ff" stroke-width="1.5"/>
+              <line x1="80" y1="118" x2="200" y2="118" stroke="#ff7b54" stroke-width="3"/>
+              <text x="215" y="65" fill="#ffd166" font-size="11" font-weight="bold">ජල තාපකය</text>
+              <text x="215" y="83" fill="#9be7ff" font-size="11">+ අයඩීන් → නිල්/දම්</text>
+            </svg>
+            <p class="diagram-cap">රූපය 2.2: ජල තාපකයක මද්‍යසාර රත් කර අයඩීන් පරීක්ෂාව</p>
+          </div>
+        </div>
+
+        <!-- 2.3 -->
+        <div class="sub-card">
+          <h3>2.3 හිරු එළිය අවශ්‍යතාව</h3>
+          <p>පැය 48ක් අඳුරේ තැබූ ශාකයක කළු පොලිතීන් ඇති කොටසේ වර්ණ වෙනසක් නැත; ආලෝකය ලැබුණු කොටස් නිල්/තද දම් වේ.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="150" cy="60" rx="105" ry="34" fill="#2b8a57" stroke="#5ee69c" stroke-width="2"/>
+              <rect x="120" y="22" width="62" height="76" rx="6" fill="#111619" stroke="#ffd166" stroke-width="2"/>
+              <text x="128" y="64" fill="#ffffff" font-size="11" font-weight="bold">කළු බෑගය</text>
+              <text x="42" y="64" fill="#e8fff2" font-size="10">නිල්/දම්</text>
+              <text x="192" y="64" fill="#e8fff2" font-size="10">නිල්/දම්</text>
+            </svg>
+            <p class="diagram-cap">රූපය 2.3: කළු පොලිතීන් ආවරණය කළ කොටසේ පිෂ්ටය නොසෑදීම</p>
+          </div>
+        </div>
+
+        <!-- 2.4 -->
+        <div class="sub-card">
+          <h3>2.4 CO₂ අවශ්‍යතාව</h3>
+          <p><strong>KOH ද්‍රාවණය</strong> ඇති බෑගයේ CO₂ උරා ගන්නා බැවින් වර්ණ වෙනසක් නැත; <strong>ජලය</strong> ඇති පාලක බෑගයේ පත්‍රය නිල්/තද දම් වේ.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 122" xmlns="http://www.w3.org/2000/svg">
+              <rect x="28" y="18" width="128" height="86" rx="12" fill="rgba(255,209,102,0.12)" stroke="#ffd166" stroke-width="2"/>
+              <text x="48" y="42" fill="#ffd166" font-size="12" font-weight="bold">KOH (CO₂ නැත)</text>
+              <text x="45" y="72" fill="#f1f8f4" font-size="11">අයඩීන් → වෙනසක් නැත</text>
+
+              <rect x="184" y="18" width="128" height="86" rx="12" fill="rgba(106,213,255,0.12)" stroke="#6ad5ff" stroke-width="2"/>
+              <text x="202" y="42" fill="#6ad5ff" font-size="12" font-weight="bold">ජලය (පාලකය)</text>
+              <text x="196" y="72" fill="#5ee69c" font-size="11">අයඩීන් → නිල්/තද දම්</text>
+            </svg>
+            <p class="diagram-cap">රූපය 2.4: KOH ද්‍රාවණය හා පාලක ජල ඇටවුම සංසන්දනය</p>
+          </div>
+        </div>
+
+        <!-- 2.5 -->
+        <div class="sub-card">
+          <h3>2.5 හරිතප්‍රද අවශ්‍යතාව</h3>
+          <p>විචිත්‍ර පත්‍රයේ කොළ කොටස් නිල්/තද දම් වන අතර සුදු කොටස් වෙනස් නොවේ. ජලයට ශාකය මිය යන බැවින් <strong>¹⁸O</strong> ජලය භාවිත කර ඇත.</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="170" cy="60" rx="115" ry="36" fill="#f4f9f6" stroke="#5ee69c" stroke-width="2.5"/>
+              <path d="M75,45 Q115,24 145,60 Q115,94 75,75 Z" fill="#2ea866"/>
+              <path d="M195,30 Q245,32 275,60 Q245,88 195,90 Z" fill="#2ea866"/>
+              <text x="150" y="64" fill="#142026" font-size="11" font-weight="bold">සුදු</text>
+              <text x="86" y="64" fill="#ffffff" font-size="10" font-weight="bold">නිල්/දම්</text>
+            </svg>
+            <p class="diagram-cap">රූපය 2.5: විචිත්‍ර පත්‍රයේ හරිතප්‍රද ඇති කොළ කොටස් පමණක් නිල්/දම් වීම</p>
+          </div>
+        </div>
+
+        <!-- 2.6 -->
+        <div class="sub-card">
+          <h3>2.6 O₂ වායුව නිපදවීම</h3>
+          <p>ජලරුහ ශාකයෙන් එන වායුවට පුළිඟු කීරක් ඇතුළු කළ විට <strong>දීප්තිමත්ව දැල්වෙන</strong> බැවින් එය O₂ බව තහවුරු වේ (මුලින් පෙන්වා දුන්නේ <strong>ලැවෝසියර්</strong>).</p>
+          <div class="diagram-box">
+            <svg viewBox="0 0 340 130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="65" y="25" width="140" height="88" rx="10" fill="rgba(106,213,255,0.18)" stroke="#6ad5ff" stroke-width="2"/>
+              <polygon points="105,95 165,95 148,52 122,52" fill="none" stroke="#5ee69c" stroke-width="2"/>
+              <circle cx="135" cy="40" r="5" fill="#ffd166"/>
+              <circle cx="142" cy="30" r="4" fill="#ffd166"/>
+              <text x="216" y="48" fill="#ffd166" font-size="11" font-weight="bold">O₂ බුබුළු</text>
+              <text x="216" y="72" fill="#5ee69c" font-size="10">පුළිඟු කීර</text>
+              <text x="216" y="88" fill="#f1f8f4" font-size="10">දීප්තිමත්ව දැල්වේ</text>
+            </svg>
+            <p class="diagram-cap">රූපය 2.6: ජලරුහ ශාකයෙන් ඔක්සිජන් (O₂) වායුව එකතු වීම</p>
+          </div>
+        </div>
       </div>
     </details>
 
@@ -145,4 +246,5 @@
     </details>
   </main>
 </body>
-</html>
+  </html>
+  
