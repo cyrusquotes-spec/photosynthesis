@@ -15,8 +15,8 @@
       --bg-top: #07131a;
       --bg-mid: #0e242c;
       --bg-bot: #09171d;
-      --card-bg: rgba(16, 37, 45, 0.92);
-      --card-border: rgba(126, 224, 167, 0.24);
+      --card-bg: rgba(16, 37, 45, 0.94);
+      --card-border: rgba(126, 224, 167, 0.25);
       --text-main: #f1f8f4;
       --text-muted: #b7d2c4;
       --accent: #5ee69c;
@@ -35,12 +35,7 @@
       line-height: 1.72;
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 72px;
-    }
-
-    /* Hidden until button is clicked */
-    .toggle-section {
-      display: none;
+      padding-bottom: 80px;
     }
 
     /* Animated Sky & Nature Layer */
@@ -148,23 +143,23 @@
       to { transform: rotate(-24deg); }
     }
 
-    /* Larger Butterflies */
+    /* Extra Large Butterflies */
     .butterfly {
       position: absolute;
-      width: 52px;
-      height: 40px;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
-      opacity: 0.95;
+      width: 64px;
+      height: 48px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      opacity: 0.96;
     }
 
     .butterfly .body-line {
       position: absolute;
       left: 50%;
       top: 4px;
-      width: 3px;
-      height: 30px;
+      width: 4px;
+      height: 38px;
       border-radius: 999px;
-      background: #1b282e;
+      background: #142026;
       transform: translateX(-50%);
       z-index: 3;
     }
@@ -172,76 +167,75 @@
     .butterfly .wing {
       position: absolute;
       top: 2px;
-      width: 25px;
-      height: 34px;
+      width: 31px;
+      height: 42px;
       border-radius: 75% 25% 65% 35%;
     }
 
     .butterfly .wing.left {
       left: 1px;
       transform-origin: right center;
-      animation: flapLeftLarge 0.24s ease-in-out infinite alternate;
+      animation: flapLeftLarge 0.22s ease-in-out infinite alternate;
     }
 
     .butterfly .wing.right {
       right: 1px;
       transform-origin: left center;
       transform: scaleX(-1);
-      animation: flapRightLarge 0.24s ease-in-out infinite alternate;
+      animation: flapRightLarge 0.22s ease-in-out infinite alternate;
     }
 
     .butterfly.bf-1 {
-      bottom: 22%;
-      right: -60px;
-      animation: flutterPath1 15s ease-in-out infinite;
+      bottom: 20%;
+      right: -75px;
+      animation: flutterPath1 14s ease-in-out infinite;
     }
 
     .butterfly.bf-1 .wing {
-      background: radial-gradient(circle at 30% 30%, #ffe07d 0%, #ff9f43 65%, #e66724 100%);
-      border: 1.5px solid rgba(255, 245, 195, 0.65);
+      background: radial-gradient(circle at 30% 30%, #ffe680 0%, #ff9f43 65%, #e66724 100%);
+      border: 1.5px solid rgba(255, 248, 205, 0.75);
     }
 
     .butterfly.bf-2 {
-      top: 34%;
-      left: -60px;
-      transform: scale(1.15);
-      animation: flutterPath2 18s ease-in-out infinite 1s;
+      top: 32%;
+      left: -75px;
+      animation: flutterPath2 17s ease-in-out infinite 1s;
     }
 
     .butterfly.bf-2 .wing {
-      background: radial-gradient(circle at 30% 30%, #9be7ff 0%, #5ee69c 70%, #249e6b 100%);
-      border: 1.5px solid rgba(220, 255, 240, 0.65);
+      background: radial-gradient(circle at 30% 30%, #a8ecff 0%, #5ee69c 70%, #249e6b 100%);
+      border: 1.5px solid rgba(225, 255, 240, 0.75);
     }
 
     .butterfly.bf-3 {
-      bottom: 12%;
-      left: -60px;
-      animation: flutterPath3 17s ease-in-out infinite 3s;
+      bottom: 10%;
+      left: -75px;
+      animation: flutterPath3 16s ease-in-out infinite 2.5s;
     }
 
     .butterfly.bf-3 .wing {
-      background: radial-gradient(circle at 30% 30%, #ffd2f0 0%, #ff85c0 70%, #c44589 100%);
-      border: 1.5px solid rgba(255, 230, 245, 0.65);
+      background: radial-gradient(circle at 30% 30%, #ffd9f2 0%, #ff85c0 70%, #c44589 100%);
+      border: 1.5px solid rgba(255, 235, 248, 0.75);
     }
 
     @keyframes flutterPath1 {
-      0% { right: -60px; transform: translateY(0) scale(1); opacity: 0.9; }
-      35% { right: 32vw; transform: translateY(-38px) scale(1.08); opacity: 0.95; }
-      68% { right: 68vw; transform: translateY(22px) scale(1); opacity: 0.95; }
-      100% { right: 112vw; transform: translateY(-18px) scale(1); opacity: 0.9; }
+      0% { right: -75px; transform: translateY(0) scale(1); opacity: 0.95; }
+      35% { right: 32vw; transform: translateY(-40px) scale(1.1); opacity: 0.98; }
+      68% { right: 68vw; transform: translateY(22px) scale(1.02); opacity: 0.98; }
+      100% { right: 115vw; transform: translateY(-18px) scale(1); opacity: 0.95; }
     }
 
     @keyframes flutterPath2 {
-      0% { left: -60px; transform: translateY(0) scale(1.1); opacity: 0.9; }
-      40% { left: 38vw; transform: translateY(34px) scale(1.18); opacity: 0.95; }
-      75% { left: 76vw; transform: translateY(-28px) scale(1.08); opacity: 0.95; }
-      100% { left: 112vw; transform: translateY(10px) scale(1.1); opacity: 0.9; }
+      0% { left: -75px; transform: translateY(0) scale(1.12); opacity: 0.95; }
+      40% { left: 38vw; transform: translateY(34px) scale(1.2); opacity: 0.98; }
+      75% { left: 76vw; transform: translateY(-28px) scale(1.1); opacity: 0.98; }
+      100% { left: 115vw; transform: translateY(10px) scale(1.12); opacity: 0.95; }
     }
 
     @keyframes flutterPath3 {
-      0% { left: -60px; transform: translateY(0) scale(1); opacity: 0.9; }
-      50% { left: 48vw; transform: translateY(-42px) scale(1.08); opacity: 0.95; }
-      100% { left: 112vw; transform: translateY(-10px) scale(1); opacity: 0.9; }
+      0% { left: -75px; transform: translateY(0) scale(1.05); opacity: 0.95; }
+      50% { left: 48vw; transform: translateY(-42px) scale(1.14); opacity: 0.98; }
+      100% { left: 115vw; transform: translateY(-10px) scale(1.05); opacity: 0.95; }
     }
 
     @keyframes flapLeftLarge {
@@ -318,11 +312,6 @@
       display: block;
     }
 
-    .nav-links a:hover {
-      background: rgba(94, 230, 156, 0.18);
-      color: var(--accent);
-    }
-
     @media (min-width: 720px) {
       .menu-toggle {
         display: none;
@@ -353,21 +342,16 @@
       z-index: 10;
       max-width: 940px;
       margin: 0 auto;
-      padding: 20px 14px 0;
+      padding: 18px 14px 0;
     }
 
     .home-hero {
-      min-height: calc(100vh - 104px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: linear-gradient(135deg, rgba(22, 56, 66, 0.94), rgba(12, 30, 38, 0.96));
+      background: linear-gradient(135deg, rgba(22, 56, 66, 0.95), rgba(12, 30, 38, 0.97));
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 28px 20px;
-      margin-bottom: 20px;
+      padding: 24px 18px;
+      margin-bottom: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-      scroll-margin-top: 72px;
     }
 
     .badge {
@@ -380,73 +364,64 @@
       border: 1px solid rgba(255, 209, 102, 0.34);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     h1 {
       font-size: clamp(1.55rem, 4.8vw, 2.25rem);
       color: #ffffff;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .home-hero p {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
     }
 
-    .home-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn-notes,
-    .btn-papers,
-    .btn-exp {
-      text-decoration: none;
-      cursor: pointer;
-      font-family: inherit;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: inline-block;
-    }
-
-    .btn-notes {
-      background: var(--accent);
-      color: #07181e;
-    }
-
-    .btn-exp {
-      background: rgba(255, 209, 102, 0.18);
-      color: var(--gold);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-    }
-
-    .btn-papers {
-      background: rgba(106, 213, 255, 0.16);
-      color: var(--accent-2);
-      border: 1px solid rgba(106, 213, 255, 0.42);
-    }
-
-    .card {
+    /* Pure HTML Expandable Sections (100% works on every mobile browser) */
+    details.main-dropdown {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
       backdrop-filter: blur(8px);
       scroll-margin-top: 72px;
     }
 
-    h2 {
-      font-size: 1.24rem;
+    summary.section-btn {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      user-select: none;
+    }
+
+    summary.section-btn::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.btn-notes-sum {
       color: var(--accent);
-      margin-bottom: 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(126, 224, 167, 0.18);
+    }
+
+    summary.btn-exp-sum {
+      color: var(--gold);
+    }
+
+    summary.btn-papers-sum {
+      color: var(--accent-2);
+    }
+
+    .dropdown-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(126, 224, 167, 0.2);
     }
 
     h3 {
@@ -584,7 +559,7 @@
       margin-bottom: 6px;
     }
 
-    details {
+    details.ans-box {
       margin-top: 8px;
       background: rgba(94, 230, 156, 0.09);
       border: 1px solid rgba(94, 230, 156, 0.28);
@@ -592,7 +567,7 @@
       padding: 8px 12px;
     }
 
-    summary {
+    details.ans-box summary {
       cursor: pointer;
       color: var(--accent);
       font-weight: 700;
@@ -604,19 +579,10 @@
       color: #e4fff0;
       font-size: 0.91rem;
     }
-
-    .back-top {
-      display: inline-block;
-      margin-top: 10px;
-      text-decoration: none;
-      color: var(--accent);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
   </style>
 </head>
 <body id="top">
-  <!-- Animated Sky, Birds, Large Butterflies & Leaves -->
+  <!-- Animated Sky, Birds, Extra Large Butterflies & Leaves -->
   <div class="sky-scene" aria-hidden="true">
     <div class="sun-glow"></div>
     <div class="leaf-particle"></div>
@@ -648,15 +614,15 @@
   <!-- Navigation -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand-link" href="#home" data-target="home">🌿 ප්‍රභාසංශ්ලේෂණය</a>
+      <a class="brand-link" href="#top">🌿 ප්‍රභාසංශ්ලේෂණය</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navMenu" id="menuToggleBtn">
         ☰ මෙනුව
       </button>
       <nav class="nav-links" id="navMenu">
-        <a href="#home" data-target="home">Home</a>
-        <a href="#notes" data-target="notes">පාඩම් සටහන</a>
-        <a href="#experiments" data-target="experiments">පරීක්ෂණ</a>
-        <a href="#papers" data-target="papers">පසුගිය O/L ප්‍රශ්න</a>
+        <a href="#top" onclick="closeNavMenu()">Home</a>
+        <a href="#notes-box" onclick="openAndScroll('notes-box')">පාඩම් සටහන</a>
+        <a href="#exp-box" onclick="openAndScroll('exp-box')">පරීක්ෂණ</a>
+        <a href="#papers-box" onclick="openAndScroll('papers-box')">පසුගිය O/L ප්‍රශ්න</a>
       </nav>
     </div>
   </header>
@@ -668,81 +634,92 @@
       <h1>ප්‍රභාසංශ්ලේෂණය (Photosynthesis)</h1>
       <p>
         11 ශ්‍රේණිය පෙළපොතේ ප්‍රභාසංශ්ලේෂණය පාඩමේ පාඩම් සටහන, ක්‍රියාකාරකම් සහ 2010–2024
-        O/L විභාග රටාවේ පසුගිය ප්‍රශ්න පහසුවෙන් අධ්‍යයනය කරන්න.
+        O/L විභාග රටාවේ පසුගිය ප්‍රශ්න පහසුවෙන් අධ්‍යයනය කරන්න. පහළින් ඇති බොත්තම් මත tap කරන්න.
       </p>
-      <div class="home-actions">
-        <a class="btn-notes" href="#notes" data-target="notes">📘 පාඩම් සටහන</a>
-        <a class="btn-exp" href="#experiments" data-target="experiments">🔬 පරීක්ෂණ</a>
-        <a class="btn-papers" href="#papers" data-target="papers">📝 පසුගිය O/L ප්‍රශ්න</a>
-      </div>
     </section>
 
-    <!-- 2. පාඩම් සටහන (Hidden until clicked) -->
-    <section class="card toggle-section" id="notes">
-      <h2>📘 පාඩම් සටහන</h2>
+    <!-- 2. පාඩම් සටහන (Hidden until tapped) -->
+    <details class="main-dropdown" id="notes-box">
+      <summary class="section-btn btn-notes-sum">
+        <span>📘 පාඩම් සටහන</span>
+        <span>▼</span>
+      </summary>
+      <div class="dropdown-body">
+        <h3>1. පෝෂණ ආකාර සහ හැඳින්වීම</h3>
+        <ul>
+          <li>
+            <strong>විෂමපෝෂී පෝෂණ ක්‍රමය:</strong> ආහාර සඳහා වෙනත් ජීවීන් මත යැපෙන පෝෂණ ක්‍රමය යි
+            (උදා: ගවයා, කොකා).
+          </li>
+          <li>
+            <strong>ස්වයංපෝෂී පෝෂණ ක්‍රමය:</strong> හරිත ශාක තමාට අවශ්‍ය ආහාර තමා තුළ ම නිපදවා ගැනීම
+            ස්වයංපෝෂී පෝෂණ ක්‍රමයකි. අනෙකුත් ජීවීන් එම ආහාර මත ඍජුව හෝ වක්‍රව යැපෙමින් පැවැත්ම තහවුරු කර ගනිති.
+          </li>
+        </ul>
+        <div class="eq-box">
+          <strong>ප්‍රභාසංශ්ලේෂණය:</strong>
+          සූර්යාලෝකයේ අඩංගු ශක්තිය උපයෝගි කරගෙන කාබන් ඩයොක්සයිඩ් හා ජලය අමුද්‍රව්‍ය ලෙස යොදාගෙන
+          හරිතප්‍රද අඩංගු සෛල තුළ සිදුවන ආහාර සංශ්ලේෂණ ක්‍රියාවලිය ප්‍රභාසංශ්ලේෂණය ලෙස හැඳින්වේ.
+        </div>
 
-      <h3>1. පෝෂණ ආකාර සහ හැඳින්වීම</h3>
-      <ul>
-        <li>
-          <strong>විෂමපෝෂී පෝෂණ ක්‍රමය:</strong> ආහාර සඳහා වෙනත් ජීවීන් මත යැපෙන පෝෂණ ක්‍රමය යි
-          (උදා: ගවයා, කොකා).
-        </li>
-        <li>
-          <strong>ස්වයංපෝෂී පෝෂණ ක්‍රමය:</strong> හරිත ශාක තමාට අවශ්‍ය ආහාර තමා තුළ ම නිපදවා ගැනීම
-          ස්වයංපෝෂී පෝෂණ ක්‍රමයකි. අනෙකුත් ජීවීන් එම ආහාර මත ඍජුව හෝ වක්‍රව යැපෙමින් පැවැත්ම තහවුරු කර ගනිති.
-        </li>
-      </ul>
-      <div class="eq-box">
-        <strong>ප්‍රභාසංශ්ලේෂණය:</strong>
-        සූර්යාලෝකයේ අඩංගු ශක්තිය උපයෝගි කරගෙන කාබන් ඩයොක්සයිඩ් හා ජලය අමුද්‍රව්‍ය ලෙස යොදාගෙන
-        හරිතප්‍රද අඩංගු සෛල තුළ සිදුවන ආහාර සංශ්ලේෂණ ක්‍රියාවලිය ප්‍රභාසංශ්ලේෂණය ලෙස හැඳින්වේ.
-      </div>
+        <h3>2. ප්‍රභාසංශ්ලේෂණය කෙරෙහි බලපාන සාධක</h3>
+        <ul>
+          <li><strong>හරිතප්‍රද</strong> (Chlorophyll)</li>
+          <li><strong>හිරු එළිය</strong> (Sunlight)</li>
+          <li><strong>ජලය</strong> (H₂O)</li>
+          <li><strong>කාබන් ඩයොක්සයිඩ්</strong> (CO₂)</li>
+        </ul>
 
-      <h3>2. ප්‍රභාසංශ්ලේෂණය කෙරෙහි බලපාන සාධක</h3>
-      <ul>
-        <li><strong>හරිතප්‍රද</strong> (Chlorophyll)</li>
-        <li><strong>හිරු එළිය</strong> (Sunlight)</li>
-        <li><strong>ජලය</strong> (H₂O)</li>
-        <li><strong>කාබන් ඩයොක්සයිඩ්</strong> (CO₂)</li>
-      </ul>
+        <p><strong>ජලය ලබා ගන්නා සහ පත්‍රයට ගමන් කරන ආකාරය:</strong> භෞමික ශාක පාංශු ජලය මූලකේශ හරහා ආස්‍රැතිය මගින් ලබා ගනී. පත්‍රය පුරා ජලය බෙදාහැරීම පත්‍රය තුළ විහිදුණු නාරටි ඔස්සේ සිදු වේ.</p>
+        <div class="pathway-flow">
+          <span class="step-chip">පාංශු ජලය (මූලකේශ - ආස්‍රැතිය)</span>
+          <span class="arrow">→</span>
+          <span class="step-chip">මුලේ බාහිකය</span>
+          <span class="arrow">→</span>
+          <span class="step-chip">අන්තශ්චර්මය</span>
+          <span class="arrow">→</span>
+          <span class="step-chip">මුලේ ශෛලමය</span>
+          <span class="arrow">→</span>
+          <span class="step-chip">කඳේ ශෛලම</span>
+          <span class="arrow">→</span>
+          <span class="step-chip">පත්‍ර නාරටි</span>
+          <span class="arrow">→</span>
+          <span class="step-chip">පත්‍ර මධ්‍ය සෛල</span>
+        </div>
 
-      <p><strong>ජලය ලබා ගන්නා සහ පත්‍රයට ගමන් කරන ආකාරය:</strong> භෞමික ශාක පාංශු ජලය මූලකේශ හරහා ආස්‍රැතිය මගින් ලබා ගනී. පත්‍රය පුරා ජලය බෙදාහැරීම පත්‍රය තුළ විහිදුණු නාරටි ඔස්සේ සිදු වේ.</p>
-      <div class="pathway-flow">
-        <span class="step-chip">පාංශු ජලය (මූලකේශ - ආස්‍රැතිය)</span>
-        <span class="arrow">→</span>
-        <span class="step-chip">මුලේ බාහිකය</span>
-        <span class="arrow">→</span>
-        <span class="step-chip">අන්තශ්චර්මය</span>
-        <span class="arrow">→</span>
-        <span class="step-chip">මුලේ ශෛලමය</span>
-        <span class="arrow">→</span>
-        <span class="step-chip">කඳේ ශෛලම</span>
-        <span class="arrow">→</span>
-        <span class="step-chip">පත්‍ර නාරටි</span>
-        <span class="arrow">→</span>
-        <span class="step-chip">පත්‍ර මධ්‍ය සෛල</span>
-      </div>
+        <p><strong>කාබන් ඩයොක්සයිඩ් ලබා ගන්නා ආකාරය:</strong> වායුගෝලයෙන් ලබා ගනී.</p>
+        <div class="pathway-flow">
+          <span class="step-chip co2">වායුගෝලය</span>
+          <span class="arrow">→</span>
+          <span class="step-chip co2">පුටිකා හරහා විසරණය</span>
+          <span class="arrow">→</span>
+          <span class="step-chip co2">අන්තර් සෛලීය අවකාශ</span>
+          <span class="arrow">→</span>
+          <span class="step-chip co2">පත්‍ර සෛල</span>
+        </div>
 
-      <p><strong>කාබන් ඩයොක්සයිඩ් ලබා ගන්නා ආකාරය:</strong> වායුගෝලයෙන් ලබා ගනී.</p>
-      <div class="pathway-flow">
-        <span class="step-chip co2">වායුගෝලය</span>
-        <span class="arrow">→</span>
-        <span class="step-chip co2">පුටිකා හරහා විසරණය</span>
-        <span class="arrow">→</span>
-        <span class="step-chip co2">අන්තර් සෛලීය අවකාශ</span>
-        <span class="arrow">→</span>
-        <span class="step-chip co2">පත්‍ර සෛල</span>
-      </div>
+        <p>
+          <strong>හරිතලව:</strong> ශාක සෛලවල පමණක් අන්තර්ගත ද්විපටලමය ඉන්ද්‍රියිකාවක් වන හරිතලව තුළ කොළ
+          පැහැති වර්ණකයක් (ක්ලොරොෆිල්) අඩංගු වන අතර එමගින් සූර්ය ශක්තිය අවශෝෂණය කර ගනියි.
+        </p>
 
-      <p>
-        <strong>හරිතලව:</strong> ශාක සෛලවල පමණක් අන්තර්ගත ද්විපටලමය ඉන්ද්‍රියිකාවක් වන හරිතලව තුළ කොළ
-        පැහැති වර්ණකයක් (ක්ලොරොෆිල්) අඩංගු වන අතර එමගින් සූර්ය ශක්තිය අවශෝෂණය කර ගනියි.
-      </p>
+        <h3>3. ප්‍රභාසංශ්ලේෂණ ඵල සහ සමීකරණ</h3>
+        <ul>
+          <li>
+            <strong>ග්ලූකෝස් (C₆H₁₂O₆) සහ පිෂ්ටය:</strong> සෑදුණු ග්ලූකෝස් පිෂ්ටය ලෙස තාවකාලිකව පත්‍ර තුළ සංචිත වේ.
+          </li>
+          <li>
+            <strong>පරිවහනය සහ සංචිත පටක:</strong> පිෂ්ටයෙන් කොටසක් <strong>සුක්‍රෝස් (C₁₂H₂₂O₁₁)</strong> බවට
+            පත් වී <strong>ප්ලෝයම පටකය</strong> ඔස්සේ අනෙකුත් කොටස් වෙත පරිවහනය වේ. සංචිත පටක වෙත පරිසංක්‍රමණය වූ
+            සුක්‍රෝස් පිෂ්ටය බවට පරිවර්තනය කර සංචිත කෙරේ (නිදසුන්: ඵල, අල, මුල්, පත්‍ර).
+          </li>
+          <li>
+            <strong>ඔක්සිජන් (O₂):</strong> අතුරු ඵලයක් ලෙස නිපදවෙන අතර පුටිකා හරහා විසරණයෙන් වායුගෝලයට ගමන් කරයි.
+          </li>
+        </ul>
 
-      <h3>3. ප්‍රභාසංශ්ලේෂණ ඵල සහ සමීකරණ</h3>
-      <ul>
-        <li>
-          <strong>ග්ලූකෝස් (C₆H₁₂O₆) සහ පිෂ්ටය:</strong> සෑදුණු ග්ලූකෝස් පිෂ්ටය ලෙස තාවකාලිකව පත්‍ර තුළ සංචිත වේ.
-        </li>
-        <li>
-          <strong>පරිවහනය සහ සංචිත පටක:
+        <div class="eq-box">
+          <strong>වචන සමීකරණය:</strong><br />
+          කාබන් ඩයොක්සයිඩ් + ජලය → (හිරු එළිය / හරිතප්‍රද) → ග්ලූකෝස් + ඔක්සිජන්
+          <span class="eq-highlight">
+            තුලි
